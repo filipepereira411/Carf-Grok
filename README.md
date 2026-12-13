@@ -103,7 +103,9 @@ Não usa Gradle. Usa o Android SDK (`build-tools` 36 + `platforms/android-36`) e
 Resultado: `dist/CARF.apk` (pacote `pt.carf.app`, minSdk 24).
 
 > A chave `.assinatura/` e as pastas `dist/`, `desktop/site/` e `app-android/{assets,build}/`
-> estão no `.gitignore`: são artefactos de build, não código.
+> estão no `.gitignore`: são artefactos de build, não código. **Guarda `.assinatura/carf.keystore`**:
+> é com ela que as próximas versões do `.apk` ficam assinadas, e o Android só aceita atualizações
+> com a mesma chave.
 
 ### Publicar uma versão
 
