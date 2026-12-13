@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-label="CARF MINHO — citadino elétrico, vista lateral">
+  <defs>
+    <linearGradient id="corpo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#575d65"/>
+      <stop offset="0.18" stop-color="#3a4047"/>
+      <stop offset="0.52" stop-color="#21262c"/>
+      <stop offset="0.82" stop-color="#13171b"/>
+      <stop offset="1" stop-color="#0a0d10"/>
+    </linearGradient>
+    <linearGradient id="vidro" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#2c3d4b"/>
+      <stop offset="0.55" stop-color="#121b22"/>
+      <stop offset="1" stop-color="#070a0c"/>
+    </linearGradient>
+    <radialGradient id="sombra" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="luz" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e39a4a" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f0c08a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#e39a4a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="600" cy="392" rx="420" ry="28" fill="url(#sombra)"/>
+
+  <path d="M168 330 C144 326 132 308 138 286 C142 266 158 256 186 250 L318 238
+           C346 234 366 226 386 208 C424 178 458 150 508 142 L664 138
+           C702 138 730 144 754 156 C800 178 850 196 902 206 L962 214
+           C1000 220 1018 238 1020 262 C1022 288 1012 312 994 322
+           C982 330 958 334 928 334 L168 334 Z"
+        fill="url(#corpo)"/>
+
+  <path d="M174 328 L1000 328 L1000 352 L174 352 Z" fill="#05070a" opacity="0.9"/>
+
+  <path d="M402 194 C436 166 466 148 512 144 L650 141 C676 142 696 147 714 158 L804 202 Z"
+        fill="url(#vidro)"/>
+
+  <path d="M572 142 L580 142 L580 200 L572 200 Z" fill="#14181d" opacity="0.95"/>
+
+  <path d="M144 272 C210 262 300 258 388 254" stroke="url(#luz)" stroke-width="2.5" fill="none" opacity="0.55"/>
+
+  <path d="M950 224 L1004 230" stroke="#f2c48f" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <path d="M140 266 L152 274" stroke="#f2c48f" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+
+  <g>
+    <circle cx="318" cy="332" r="56" fill="#0a0c0f"/>
+    <circle cx="318" cy="332" r="56" fill="none" stroke="#242a30" stroke-width="2"/>
+    <circle cx="318" cy="332" r="35" fill="#161a1f"/>
+    <circle cx="318" cy="332" r="35" fill="none" stroke="#3a424a" stroke-width="1.5"/>
+    <g stroke="#454e57" stroke-width="5" stroke-linecap="round">
+      <path d="M318 306 L318 321"/>
+      <path d="M340 319 L329 328"/>
+      <path d="M340 345 L329 336"/>
+      <path d="M296 345 L307 336"/>
+      <path d="M296 319 L307 328"/>
+    </g>
+    <circle cx="318" cy="332" r="8" fill="#5b646d"/>
+    <circle cx="318" cy="332" r="4" fill="#0a0c0f"/>
+  </g>
+
+  <g>
+    <circle cx="836" cy="332" r="56" fill="#0a0c0f"/>
+    <circle cx="836" cy="332" r="56" fill="none" stroke="#242a30" stroke-width="2"/>
+    <circle cx="836" cy="332" r="35" fill="#161a1f"/>
+    <circle cx="836" cy="332" r="35" fill="none" stroke="#3a424a" stroke-width="1.5"/>
+    <g stroke="#454e57" stroke-width="5" stroke-linecap="round">
+      <path d="M836 306 L836 321"/>
+      <path d="M858 319 L847 328"/>
+      <path d="M858 345 L847 336"/>
+      <path d="M814 345 L825 336"/>
+      <path d="M814 319 L825 328"/>
+    </g>
+    <circle cx="836" cy="332" r="8" fill="#5b646d"/>
+    <circle cx="836" cy="332" r="4" fill="#0a0c0f"/>
+  </g>
+
+  <path d="M392 322 C500 326 660 326 780 322" stroke="#3c444c" stroke-width="1.2" fill="none" opacity="0.55"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustração de um CARF ATLÂNTICO SUV">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2530"/>
+      <stop offset="1" stop-color="#0a0d10"/>
+    </linearGradient>
+    <linearGradient id="corpo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe3ef"/>
+      <stop offset="0.55" stop-color="#9dc4d6"/>
+      <stop offset="1" stop-color="#4e7485"/>
+    </linearGradient>
+    <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9cfdd" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#33434f" stop-opacity=".9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g opacity=".16" stroke="#ffffff" stroke-width="1">
+    <path d="M0 480h800M0 520h800M0 560h800"/>
+    <path d="M140 0v600M400 0v600M660 0v600"/>
+  </g>
+  <ellipse cx="400" cy="474" rx="292" ry="36" fill="#000000" opacity=".45"/>
+  <path d="M150 392c4-38 24-56 64-64l40-7 34-46c20-27 48-40 88-40h86c42 0 70 13 92 42l30 44 40 7c36 8 54 28 58 64l1 18H149z" fill="url(#corpo)"/>
+  <path d="M320 272c18-22 40-31 76-31h64c32 0 52 9 70 31l6 8H314z" fill="url(#vidro)"/>
+  <path d="M360 274v-30M456 274v-30M540 274v-30" stroke="#0a0d10" stroke-width="5" opacity=".55"/>
+  <rect x="149" y="386" width="682" height="10" fill="#0a0d10" opacity=".35"/>
+  <circle cx="288" cy="410" r="58" fill="#0c1014"/>
+  <circle cx="288" cy="410" r="33" fill="#2a333c"/>
+  <circle cx="288" cy="410" r="13" fill="#8a939c"/>
+  <circle cx="618" cy="410" r="58" fill="#0c1014"/>
+  <circle cx="618" cy="410" r="33" fill="#2a333c"/>
+  <circle cx="618" cy="410" r="13" fill="#8a939c"/>
+  <rect x="158" y="352" width="56" height="13" rx="6" fill="#ffffff" opacity=".6"/>
+  <rect x="752" y="352" width="44" height="13" rx="6" fill="#ff9f8b" opacity=".7"/>
+  <text x="64" y="540" fill="#f4f2ee" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600">CARF ATLÂNTICO</text>
+  <text x="64" y="568" fill="#9aa1a8" font-family="Segoe UI, Arial, sans-serif" font-size="16" letter-spacing="2">CARF STAND (FLDA) · PONTÉVEL</text>
+</svg>

@@ -1,0 +1,27 @@
+# Dependências
+node_modules/
+
+# Servidor local (Express) — dados e fotos enviadas
+dados/
+uploads/
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Ferramentas de build / artefactos
+dist/
+desktop/site/
+desktop/site-embutido.cjs
+app-android/assets/
+app-android/build/
+.assinatura/
+
+# Vercel
+.vercel
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

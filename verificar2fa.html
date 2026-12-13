@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verificação em dois passos — CARF</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/totp.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <nav class="nav aberto" aria-label="Navegação secundária">
+        <a href="index.html">Site</a>
+        <a href="login.html">Área de cliente</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap auth-wrap">
+        <p class="eyebrow">Segurança</p>
+        <h1 class="h2">Falta um passo.</h1>
+        <p class="lead lead--espaco">A conta <strong id="conta-mascarada">—</strong> tem verificação em dois passos. Introduz o código de 6 dígitos da app autenticadora.</p>
+
+        <div class="auth-grelha">
+          <form class="formulario painel" id="form-2fa" novalidate autocomplete="off">
+            <div class="campo">
+              <label for="codigo">Código de verificação</label>
+              <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000" autofocus>
+              <p class="campo__ajuda">Também podes usar um código de recuperação (formato XXXX-XXXX).</p>
+            </div>
+            <p class="avisos" id="feedback" role="status" aria-live="polite"></p>
+            <button class="btn btn--largo" type="submit">Confirmar</button>
+            <p class="resumo__nota" style="margin-top:14px">
+              <a class="link-seta" href="#" id="cancelar">Cancelar e voltar ao login</a>
+            </p>
+            <p class="resumo__nota" id="contagem">O desafio expira em 5 minutos.</p>
+          </form>
+
+          <div class="painel">
+            <p class="eyebrow">Onde encontro o código?</p>
+            <h2 class="h3">Na app autenticadora.</h2>
+            <ul class="lista-pontos" style="margin-top:14px;display:grid;gap:8px">
+              <li>Google Authenticator, Microsoft Authenticator, Authy ou 1Password</li>
+              <li>A conta CARF aparece com um código novo a cada 30 segundos</li>
+              <li>Perdeste o telemóvel? Usa um dos códigos de recuperação que guardaste</li>
+            </ul>
+            <p class="resumo__nota" style="margin-top:18px">A verificação em dois passos é opcional. Podes ativá-la ou desativá-la na área de cliente, em “Segurança”.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a> · <a href="tel:+351928037083">928 037 083</a></span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.getElementById("form-2fa");
+      var feedback = document.getElementById("feedback");
+      var contagem = document.getElementById("contagem");
+      var params = new URLSearchParams(window.location.search);
+      var papel = params.get("papel") === "admin" ? "admin" : "cliente";
+      var destino = params.get("next") === "anunciar" ? "anunciar.html" : (papel === "admin" ? "admin/index.html" : "conta.html");
+      var desafio = window.CARFAuth.desafioPendente();
+
+      if (!desafio) {
+        window.location.replace(papel === "admin" ? "admin/login.html" : "login.html");
+        return;
+      }
+
+      function mascarar(email) {
+        var partes = String(email || "").split("@");
+        if (partes.length !== 2) return email || "—";
+        var nome = partes[0];
+        var visivel = nome.slice(0, 2);
+        return visivel + "•••@" + partes[1];
+      }
+
+      document.getElementById("conta-mascarada").textContent = mascarar(desafio.email || "");
+      document.getElementById("cancelar").addEventListener("click", function (e) {
+        e.preventDefault();
+        window.CARFAuth.cancelarDesafio();
+        window.location.href = papel === "admin" ? "admin/login.html" : "login.html";
+      });
+
+      var fim = Date.parse(desafio.expiraEm || "");
+      if (fim) {
+        setInterval(function () {
+          var segundos = Math.max(0, Math.round((fim - Date.now()) / 1000));
+          contagem.textContent = segundos > 0
+            ? "O desafio expira em " + Math.floor(segundos / 60) + ":" + String(segundos % 60).padStart(2, "0") + "."
+            : "O desafio expirou. Inicia sessão novamente.";
+        }, 1000);
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        feedback.textContent = "";
+        feedback.classList.remove("ok");
+        var campo = document.getElementById("codigo");
+        var valor = campo.value.trim();
+        if (!valor) {
+          feedback.textContent = "Introduz o código.";
+          return;
+        }
+        try {
+          await window.CARFAuth.confirmarDesafio(valor);
+          feedback.classList.add("ok");
+          feedback.textContent = "Confirmado. A entrar…";
+          window.location.href = destino;
+        } catch (erro) {
+          feedback.textContent = erro.message || "Não foi possível verificar o código.";
+          campo.value = "";
+          campo.focus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

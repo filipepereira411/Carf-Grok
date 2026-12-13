@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustração de um CARF ONE sedan">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c232b"/>
+      <stop offset="1" stop-color="#0a0d10"/>
+    </linearGradient>
+    <linearGradient id="corpo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3c084"/>
+      <stop offset="0.55" stop-color="#e39a4a"/>
+      <stop offset="1" stop-color="#8a5a28"/>
+    </linearGradient>
+    <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb6c9" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#3a4a58" stop-opacity=".9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g opacity=".18" stroke="#ffffff" stroke-width="1">
+    <path d="M0 480h800M0 520h800M0 560h800"/>
+    <path d="M120 0v600M400 0v600M680 0v600"/>
+  </g>
+  <ellipse cx="400" cy="470" rx="285" ry="34" fill="#000000" opacity=".45"/>
+  <path d="M168 398c6-34 26-50 62-58l52-10 44-32c26-19 52-27 88-27h76c40 1 68 12 90 36l30 33 48 12c30 8 46 24 50 56l1 12H166z" fill="url(#corpo)"/>
+  <path d="M330 300c22-16 44-23 76-23h64c32 1 54 9 72 28l14 16H316z" fill="url(#vidro)"/>
+  <path d="M368 302v-25M472 302v-25" stroke="#0a0d10" stroke-width="5" opacity=".5"/>
+  <rect x="168" y="392" width="620" height="9" fill="#0a0d10" opacity=".35"/>
+  <circle cx="298" cy="410" r="52" fill="#0c1014"/>
+  <circle cx="298" cy="410" r="30" fill="#2a333c"/>
+  <circle cx="298" cy="410" r="12" fill="#8a939c"/>
+  <circle cx="602" cy="410" r="52" fill="#0c1014"/>
+  <circle cx="602" cy="410" r="30" fill="#2a333c"/>
+  <circle cx="602" cy="410" r="12" fill="#8a939c"/>
+  <rect x="176" y="360" width="52" height="12" rx="6" fill="#ffffff" opacity=".55"/>
+  <rect x="740" y="360" width="44" height="12" rx="6" fill="#ff9f8b" opacity=".7"/>
+  <text x="64" y="540" fill="#f4f2ee" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600">CARF ONE</text>
+  <text x="64" y="568" fill="#9aa1a8" font-family="Segoe UI, Arial, sans-serif" font-size="16" letter-spacing="2">CARF STAND (FLDA) · PONTÉVEL</text>
+</svg>

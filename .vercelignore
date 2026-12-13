@@ -1,0 +1,16 @@
+# O servidor local (Express) e tudo o que é ferramenta de build NÃO vão para a Vercel.
+# O site publicado é 100% estático.
+server.js
+package.json
+package-lock.json
+node_modules/
+dados/
+uploads/
+desktop/
+app-android/
+ferramentas/
+dist/
+.assinatura/
+.gitignore
+.vercelignore
+README.md

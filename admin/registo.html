@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Registo por convite — CARF</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/site.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="../index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <nav class="nav aberto" aria-label="Navegação admin">
+        <a href="../index.html">Site</a>
+        <a class="nav__cta" href="login.html">Login admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap auth-wrap">
+        <p class="eyebrow">Administração · convite</p>
+        <h1 class="h2">Criar conta de administrador.</h1>
+        <p class="lead lead--espaco">Só é possível com um link ou código de convite válido.</p>
+
+        <div class="auth-grelha">
+          <form class="formulario painel" id="form-registo-admin" novalidate>
+            <div class="campo">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Nome do administrador">
+            </div>
+            <div class="campo">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="admin@carf.pt">
+            </div>
+            <div class="campo">
+              <label for="password">Palavra-passe</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="campo">
+              <label for="confirmar">Confirmar palavra-passe</label>
+              <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="campo">
+              <label for="convite">Código de convite</label>
+              <input id="convite" name="convite" type="text" required placeholder="CARF-ADMIN-2026" autocomplete="off">
+              <p class="campo__ajuda">O código vem no link que te enviámos. Podes colar o link completo.</p>
+            </div>
+            <p class="avisos" id="erro" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit">Criar conta admin</button>
+          </form>
+
+          <div class="painel">
+            <p class="eyebrow">Demo</p>
+            <h2 class="h3">Link de convite base</h2>
+            <p class="resumo__nota">
+              <a class="link-seta" id="link-convite" href="?convite=CARF-ADMIN-2026">Copiar/abrir link de convite</a>
+            </p>
+            <p class="lead lead--espaco">Este código é apenas de demonstração. Numa aplicação real, os convites devem ser gerados no servidor e expirar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span>CARF STAND (FLDA) · Estrada dos Luizes, 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var params = new URLSearchParams(window.location.search);
+      var campo = document.getElementById("convite");
+
+      function extrairCodigo(valor) {
+        var v = String(valor || "").trim();
+        var i = v.indexOf("convite=");
+        if (i !== -1) v = v.slice(i + "convite=".length);
+        return decodeURIComponent(v.split("&")[0].split("#")[0].split("?")[0]).trim();
+      }
+
+      var convite = params.get("convite") || "";
+      if (convite) {
+        campo.value = extrairCodigo(convite) || convite;
+        campo.readOnly = true;
+      }
+
+      document.getElementById("link-convite").href = window.location.pathname + "?convite=" + encodeURIComponent(window.CARFAuth.CONVITE_ADMIN);
+
+      var form = document.getElementById("form-registo-admin");
+      var erro = document.getElementById("erro");
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        erro.textContent = "";
+        var p1 = document.getElementById("password").value;
+        var p2 = document.getElementById("confirmar").value;
+        if (p1 !== p2) { erro.textContent = "As palavras-passe não coincidem."; return; }
+        try {
+          await window.CARFAuth.registar({
+            nome: document.getElementById("nome").value,
+            email: document.getElementById("email").value,
+            password: p1,
+            papel: "admin",
+            convite: extrairCodigo(campo.value)
+          });
+          window.location.href = "index.html";
+        } catch (err) {
+          erro.textContent = err.message || "Não foi possível criar a conta admin.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

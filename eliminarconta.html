@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eliminar conta — CARF</title>
+  <meta name="description" content="Elimina permanentemente a tua conta de cliente CARF guardada neste dispositivo.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+      <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+        <a href="modelos.html">Modelos</a>
+        <a href="tecnologia.html">Tecnologia</a>
+        <a href="mercado.sim.html">Mercado</a>
+        <a href="aifilipe.html">AI Filipe</a>
+        <a href="configurador.html">Configurador</a>
+        <a href="test-drive-virtual.html">Test Drive</a>
+        <a href="lojas.html">Lojas</a>
+        <a href="login.html">Entrar</a>
+        <a href="registo.html">Registar</a>
+        <a class="nav__cta" href="reservar.html">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap auth-wrap">
+        <p class="eyebrow">Área de cliente</p>
+        <h1 class="h2">Eliminar conta.</h1>
+        <p class="lead lead--espaco">Esta ação apaga permanentemente os teus dados de acesso guardados neste navegador.</p>
+
+        <div class="auth-grelha">
+          <form class="formulario painel" id="form-eliminar" novalidate>
+            <div class="campo">
+              <label for="email-confirmar">Confirma o teu email</label>
+              <input id="email-confirmar" name="email" type="email" autocomplete="email" required placeholder="nome@exemplo.pt">
+            </div>
+            <div class="campo">
+              <label for="password-confirmar">Palavra-passe atual</label>
+              <input id="password-confirmar" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="campo">
+              <label for="codigo-confirmar">Código 2FA <span class="resumo__nota">(só se estiver ativo)</span></label>
+              <input id="codigo-confirmar" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000 ou XXXX-XXXX">
+            </div>
+            <p class="avisos" id="feedback" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit" style="background-color:#dc2626;border-color:#dc2626;color:#fff;">Eliminar conta definitivamente</button>
+            <p class="resumo__nota">Mudaste de ideias? <a class="link-seta" href="conta.html">Voltar à minha conta</a></p>
+          </form>
+
+          <div class="painel">
+            <p class="eyebrow">Aviso importante</p>
+            <h2 class="h3">Ação irreversível.</h2>
+            <p class="lead lead--espaco">Ao eliminares a tua conta, perderás o acesso imediato ao perfil criado neste dispositivo.</p>
+            <p class="resumo__nota" style="margin-top:18px">Se quiseres voltar a usar a área de cliente mais tarde, terás de criar uma nova conta em <a class="link-seta" href="registo.html">Registar</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a> · <a href="tel:+351928037083">928 037 083</a> · CARF STAND (FLDA), Estrada dos Luizes 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.getElementById("form-eliminar");
+      var feedback = document.getElementById("feedback");
+
+      if (!window.CARFAuth) {
+        feedback.textContent = "Erro ao carregar o sistema de autenticação.";
+        return;
+      }
+
+      var contaAtual = window.CARFAuth.atual();
+      if (!contaAtual || contaAtual.papel !== "cliente") {
+        window.location.replace("login.html");
+        return;
+      }
+
+      document.getElementById("email-confirmar").value = contaAtual.email;
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        feedback.textContent = "";
+        feedback.style.color = "";
+
+        var email = document.getElementById("email-confirmar").value.trim().toLowerCase();
+        var password = document.getElementById("password-confirmar").value;
+
+        if (!email || !password) {
+          feedback.textContent = "Preenche o email e a tua palavra-passe atual para confirmar.";
+          return;
+        }
+        if (email !== contaAtual.email) {
+          feedback.textContent = "O email não corresponde à sessão iniciada.";
+          return;
+        }
+
+        try {
+          await window.CARFAuth.confirmarIdentidade({
+            password: password,
+            codigo: document.getElementById("codigo-confirmar").value
+          });
+
+          window.CARFAuth.removerConta(contaAtual.id);
+
+          feedback.style.color = "#4ade80";
+          feedback.textContent = "Conta eliminada com sucesso. A redirecionar...";
+          setTimeout(function () {
+            window.location.href = "index.html";
+          }, 1200);
+        } catch (err) {
+          feedback.textContent = err.message || "Palavra-passe incorreta. Não foi possível eliminar a conta.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

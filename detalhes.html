@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalhes do anúncio — CARF</title>
+  <meta name="description" content="Detalhes do anúncio CARF: fotos, preço, quilómetros, distrito e contactos do vendedor.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/anuncios.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/fotos.js" defer></script>
+  <script src="js/anuncios.js" defer></script>
+  <script src="js/dados.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+      <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+        <a href="modelos.html">Modelos</a>
+        <a href="mercado.sim.html">Mercado</a>
+        <a href="aifilipe.html">AI Filipe</a>
+        <a href="configurador.html">Configurador</a>
+        <a href="lojas.html">Lojas</a>
+        <a href="login.html">Entrar</a>
+        <a class="nav__cta" href="reservar.html">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap">
+        <p class="eyebrow"><a href="anuncios.html" class="link-seta">← Voltar aos anúncios</a></p>
+
+        <div id="conteudo-anuncio">
+          <div class="painel"><p class="resumo__nota">A carregar anúncio…</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a> · <a href="tel:+351928037083">928 037 083</a> · CARF STAND (FLDA), Estrada dos Luizes 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var alvo = document.getElementById("conteudo-anuncio");
+      var id = new URLSearchParams(window.location.search).get("id");
+      var conta = window.CARFAuth ? window.CARFAuth.atual() : null;
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+
+      function naoEncontrado() {
+        alvo.innerHTML = "<div class='painel'><h1 class='h2'>Anúncio não encontrado.</h1>" +
+          "<p class='lead lead--espaco' style='margin-top:12px'>Pode ter sido apagado, o link está incompleto ou o anúncio foi criado noutro sítio.</p>" +
+          "<p class='resumo__nota'>" + esc(window.CARFDados.descricaoModo()) +
+          (window.CARFDados.modo() === "local" ? " Abre o link no mesmo navegador/dispositivo onde publicaste." : "") + "</p>" +
+          "<div class='hero__acoes' style='margin-top:16px'><a class='btn' href='anuncios.html'>Ver todos os anúncios</a>" +
+          "<a class='btn btn--fantasma' href='anunciar.html'>Publicar anúncio</a></div></div>";
+      }
+
+      window.CARFDados.semear().then(function () {
+        return window.CARFDados.obter(id);
+      }).then(function (anuncio) {
+        if (!anuncio) { naoEncontrado(); return; }
+        desenhar(anuncio);
+      }).catch(function (erro) {
+        alvo.innerHTML = "<div class='painel'><h1 class='h2'>Não foi possível carregar o anúncio.</h1>" +
+          "<p class='resumo__nota' style='margin-top:12px'>" + esc(erro.message || "Erro ao contactar o servidor.") + "</p>" +
+          "<div class='hero__acoes' style='margin-top:16px'><a class='btn' href='anuncios.html'>Ver todos os anúncios</a></div></div>";
+      });
+
+      function desenhar(anuncio) {
+
+      var estado = anuncio.estado || "publicado";
+      var etiqueta = estado === "vendido"
+        ? "<span class='etiqueta-estado etiqueta-estado--vendido'>Vendido</span>"
+        : estado === "reservado"
+          ? "<span class='etiqueta-estado etiqueta-estado--reservado'>Reservado</span>"
+          : "";
+
+      var dono = conta && (
+        conta.papel === "admin" ||
+        String(anuncio.autorEmail || "").toLowerCase() === String(conta.email || "").toLowerCase()
+      );
+
+      var fotos = anuncio.fotos || [];
+      var tel = "928 037 083";
+      var email = anuncio.autorEmail || "filipepereira8708311@hotmail.com";
+      var assunto = encodeURIComponent("Interesse no anúncio: " + anuncio.titulo);
+      var corpo = encodeURIComponent("Olá " + (anuncio.autorNome || "") + ",\n\nTenho interesse no teu anúncio \"" +
+        anuncio.titulo + "\" (" + window.CARFAnuncios.euro(anuncio.preco) + ").\n\nPodes dar-me mais informações?");
+
+      var acoesDono = dono
+        ? "<div class='detalhe-acoes'>" +
+            "<a class='btn btn--fantasma' href='anunciar.html?id=" + encodeURIComponent(anuncio.id) + "'>Editar anúncio</a>" +
+            "<select id='estado-anuncio' aria-label='Estado do anúncio' style='max-width:190px'>" +
+              ["publicado", "reservado", "vendido"].map(function (e) {
+                return "<option value='" + e + "'" + (estado === e ? " selected" : "") + ">" + e.charAt(0).toUpperCase() + e.slice(1) + "</option>";
+              }).join("") +
+            "</select>" +
+            "<button class='btn btn--fantasma' type='button' id='btn-apagar-anuncio'>Apagar</button>" +
+          "</div>"
+        : "";
+
+      alvo.innerHTML =
+        "<div class='grelha-2' style='align-items:start;gap:26px'>" +
+          "<div class='galeria'>" +
+            "<div class='galeria__principal' id='foto-principal'>" +
+              etiqueta +
+              (fotos.length ? "<div class='cartao-anuncio__semfoto'>A carregar fotos…</div>" : "<div class='cartao-anuncio__semfoto'>Sem fotos</div>") +
+            "</div>" +
+            "<div class='galeria__thumbs' id='thumbs'></div>" +
+          "</div>" +
+
+          "<div class='painel'>" +
+            "<div class='detalhe-topo'>" +
+              "<div>" +
+                "<h1 class='h2' style='font-size:clamp(24px,3vw,32px)'>" + esc(anuncio.titulo) + "</h1>" +
+                "<p class='resumo__nota' style='margin-top:8px'>" + esc(anuncio.modelo) + " · " + esc(anuncio.ano) + " · " + esc(window.CARFAnuncios.km(anuncio.km)) + " · " + esc(anuncio.distrito) + "</p>" +
+              "</div>" +
+              "<span class='detalhe-preco'>" + esc(window.CARFAnuncios.euro(anuncio.preco)) + "</span>" +
+            "</div>" +
+
+            "<div class='detalhe-acoes'>" +
+              "<a class='btn' href='mailto:" + esc(email) + "?subject=" + assunto + "&body=" + corpo + "'>Contactar vendedor</a>" +
+              "<a class='btn btn--fantasma' href='tel:+351" + tel.replace(/\s/g, "") + "'>Ligar à CARF</a>" +
+              "<a class='btn btn--fantasma' href='reservar.html'>Reservar um CARF novo</a>" +
+            "</div>" +
+            acoesDono +
+
+            "<div class='vendedor' style='margin-top:22px'>" +
+              "<p class='eyebrow'>Vendedor</p>" +
+              "<strong>" + esc(anuncio.autorNome || "Cliente CARF") + "</strong>" +
+              "<span>" + esc(email) + "</span>" +
+              "<span>Publicado em " + esc(new Date(anuncio.criadoEm).toLocaleDateString("pt-PT")) + "</span>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+
+        "<div class='painel' style='margin-top:24px'>" +
+          "<p class='eyebrow'>Descrição</p>" +
+          "<p class='detalhe-descricao' style='margin-top:10px'>" + (esc(anuncio.descricao) || "Sem descrição.") + "</p>" +
+          "<ul class='lista-specs' style='margin-top:22px'>" +
+            "<li><span>Modelo</span><span>" + esc(anuncio.modelo) + "</span></li>" +
+            "<li><span>Ano</span><span>" + esc(anuncio.ano) + "</span></li>" +
+            "<li><span>Quilómetros</span><span>" + esc(window.CARFAnuncios.km(anuncio.km)) + "</span></li>" +
+            "<li><span>Distrito</span><span>" + esc(anuncio.distrito) + "</span></li>" +
+            "<li><span>Preço</span><span>" + esc(window.CARFAnuncios.euro(anuncio.preco)) + "</span></li>" +
+            "<li><span>Fotos</span><span>" + fotos.length + "</span></li>" +
+          "</ul>" +
+          "<p class='resumo__nota' style='margin-top:16px'>CARF STAND (FLDA) · Estrada dos Luizes, 17, 2070-388 Pontével · <a href='lojas.html' class='link-seta'>Ver loja</a></p>" +
+        "</div>";
+
+      /* Galeria */
+      var principal = document.getElementById("foto-principal");
+      var thumbs = document.getElementById("thumbs");
+      var imagens = [];
+
+      function mostrar(i) {
+        if (!imagens[i]) return;
+        principal.innerHTML = etiqueta + "<img src='" + imagens[i] + "' alt='Foto " + (i + 1) + " do anúncio'>";
+        thumbs.querySelectorAll("button").forEach(function (b, indice) {
+          b.setAttribute("aria-current", indice === i ? "true" : "false");
+        });
+      }
+
+      if (fotos.length) {
+        Promise.all(fotos.map(function (f) { return window.CARFDados.fotoUrl(f); })).then(function (urls) {
+          imagens = urls.filter(Boolean);
+          if (!imagens.length) {
+            principal.innerHTML = etiqueta + "<div class='cartao-anuncio__semfoto'>Fotos indisponíveis</div>";
+            return;
+          }
+          thumbs.innerHTML = imagens.map(function (url, i) {
+            return "<button class='galeria__thumb' type='button' aria-current='" + (i === 0 ? "true" : "false") + "' aria-label='Foto " + (i + 1) + "'>" +
+              "<img src='" + esc(url) + "' alt=''></button>";
+          }).join("");
+          thumbs.querySelectorAll("button").forEach(function (b, i) {
+            b.addEventListener("click", function () { mostrar(i); });
+          });
+          mostrar(0);
+        });
+      } else {
+        principal.innerHTML = etiqueta + "<div class='cartao-anuncio__semfoto'>Sem fotos</div>";
+      }
+
+      /* Ações do dono/admin */
+      if (dono) {
+        var seletor = document.getElementById("estado-anuncio");
+        seletor.addEventListener("change", function () {
+          window.CARFDados.mudarEstado(anuncio.id, seletor.value).then(function () {
+            window.location.reload();
+          }).catch(function (erro) {
+            window.alert(erro.message || "Não foi possível mudar o estado.");
+            seletor.value = estado;
+          });
+        });
+        document.getElementById("btn-apagar-anuncio").addEventListener("click", async function () {
+          if (!window.confirm("Apagar este anúncio e as suas fotos?")) return;
+          try {
+            await window.CARFDados.remover(anuncio.id);
+            window.location.href = "anuncios.html";
+          } catch (erro) {
+            window.alert(erro.message || "Não foi possível apagar o anúncio.");
+          }
+        });
+      }
+    }
+    });
+  </script>
+</body>
+</html>

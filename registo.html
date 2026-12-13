@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta — CARF</title>
+  <meta name="description" content="Cria a tua conta de cliente CARF para guardar configurações, reservas e publicar anúncios.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+      <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+        <a href="modelos.html">Modelos</a>
+        <a href="tecnologia.html">Tecnologia</a>
+        <a href="mercado.sim.html">Mercado</a>
+        <a href="aifilipe.html">AI Filipe</a>
+        <a href="configurador.html">Configurador</a>
+        <a href="test-drive-virtual.html">Test Drive</a>
+        <a href="lojas.html">Lojas</a>
+        <a href="login.html">Entrar</a>
+        <a class="nav__cta" href="reservar.html">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap auth-wrap">
+        <p class="eyebrow">Área de cliente</p>
+        <h1 class="h2">Criar conta.</h1>
+        <p class="lead lead--espaco">Regista-te para acompanhar as tuas reservas, configurações e anúncios guardados neste dispositivo.</p>
+
+        <div class="auth-grelha">
+          <form class="formulario painel" id="form-registo" novalidate>
+            <div class="campo">
+              <label for="nome">Nome completo</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required minlength="2" placeholder="Ex.: Filipe Pereira">
+            </div>
+            <div class="campo">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="nome@exemplo.pt">
+            </div>
+            <div class="campo">
+              <label for="telefone">Telefone <span class="resumo__nota">(opcional)</span></label>
+              <input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="912 345 678">
+            </div>
+            <div class="campo">
+              <label for="password">Palavra-passe</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Mínimo 8 caracteres">
+            </div>
+            <div class="campo">
+              <label for="confirmar">Confirmar palavra-passe</label>
+              <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" required minlength="8" placeholder="Repete a palavra-passe">
+            </div>
+            <p class="avisos" id="erro" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit">Criar conta</button>
+            <p class="resumo__nota">Já tens conta? <a class="link-seta" href="login.html">Iniciar sessão</a></p>
+          </form>
+
+          <div class="painel">
+            <p class="eyebrow">Vantagens da conta</p>
+            <h2 class="h3">Tudo num só lugar.</h2>
+            <p class="lead lead--espaco">Com a tua conta de cliente podes:</p>
+            <ul class="lista-pontos" style="margin-top: 12px; display: grid; gap: 8px;">
+              <li>Guardar e consultar configurações da gama CARF</li>
+              <li>Acompanhar o estado das tuas reservas antecipadas</li>
+              <li>Publicar e gerir anúncios nos classificados</li>
+            </ul>
+            <p class="resumo__nota" style="margin-top:18px">Demo local: os dados ficam guardados apenas no teu navegador.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a> · <a href="tel:+351928037083">928 037 083</a> · CARF STAND (FLDA), Estrada dos Luizes 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.getElementById("form-registo");
+      var erro = document.getElementById("erro");
+      var destino = new URLSearchParams(window.location.search).get("next") === "anunciar" ? "anunciar.html" : "conta.html";
+      var linkLogin = document.querySelector("form .resumo__nota a");
+      if (linkLogin && destino === "anunciar.html") linkLogin.href = "login.html?next=anunciar";
+
+      if (window.CARFAuth && window.CARFAuth.atual() && window.CARFAuth.atual().papel === "cliente") {
+        window.location.replace(destino);
+        return;
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        erro.textContent = "";
+
+        var nome = document.getElementById("nome").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var telefone = document.getElementById("telefone").value.trim();
+        var password = document.getElementById("password").value;
+        var confirmar = document.getElementById("confirmar").value;
+
+        if (nome.length < 2) {
+          erro.textContent = "Indica o teu nome.";
+          return;
+        }
+        if (!email) {
+          erro.textContent = "Indica o teu email.";
+          return;
+        }
+        if (password.length < 8) {
+          erro.textContent = "A palavra-passe deve ter pelo menos 8 caracteres.";
+          return;
+        }
+        if (password !== confirmar) {
+          erro.textContent = "As palavras-passe não coincidem.";
+          return;
+        }
+
+        try {
+          await window.CARFAuth.registar({
+            nome: nome,
+            email: email,
+            telefone: telefone,
+            password: password,
+            papel: "cliente"
+          });
+          window.location.href = destino;
+        } catch (err) {
+          erro.textContent = err.message || "Não foi possível criar a conta.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

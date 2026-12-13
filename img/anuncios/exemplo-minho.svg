@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustração de um CARF MINHO citadino">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d241f"/>
+      <stop offset="1" stop-color="#0a0d10"/>
+    </linearGradient>
+    <linearGradient id="corpo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcebc4"/>
+      <stop offset="0.55" stop-color="#b7d67f"/>
+      <stop offset="1" stop-color="#64803a"/>
+    </linearGradient>
+    <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3d3d8" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#39484a" stop-opacity=".9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g opacity=".18" stroke="#ffffff" stroke-width="1">
+    <path d="M0 480h800M0 520h800M0 560h800"/>
+    <path d="M160 0v600M400 0v600M640 0v600"/>
+  </g>
+  <ellipse cx="400" cy="468" rx="250" ry="32" fill="#000000" opacity=".45"/>
+  <path d="M196 402c4-30 22-46 56-54l54-9 38-40c20-22 44-33 76-33h52c30 0 52 10 70 33l28 40 46 9c30 8 46 24 50 54l1 12H195z" fill="url(#corpo)"/>
+  <path d="M352 306c16-17 34-25 62-25h40c24 0 38 7 52 25l6 6H346z" fill="url(#vidro)"/>
+  <path d="M392 308v-24M470 308v-24" stroke="#0a0d10" stroke-width="4" opacity=".5"/>
+  <rect x="195" y="396" width="600" height="9" fill="#0a0d10" opacity=".35"/>
+  <circle cx="312" cy="412" r="48" fill="#0c1014"/>
+  <circle cx="312" cy="412" r="27" fill="#2a333c"/>
+  <circle cx="312" cy="412" r="11" fill="#8a939c"/>
+  <circle cx="588" cy="412" r="48" fill="#0c1014"/>
+  <circle cx="588" cy="412" r="27" fill="#2a333c"/>
+  <circle cx="588" cy="412" r="11" fill="#8a939c"/>
+  <rect x="204" y="366" width="46" height="11" rx="5" fill="#ffffff" opacity=".55"/>
+  <rect x="722" y="366" width="38" height="11" rx="5" fill="#ff9f8b" opacity=".7"/>
+  <text x="64" y="540" fill="#f4f2ee" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600">CARF MINHO</text>
+  <text x="64" y="568" fill="#9aa1a8" font-family="Segoe UI, Arial, sans-serif" font-size="16" letter-spacing="2">CARF STAND (FLDA) · PONTÉVEL</text>
+</svg>

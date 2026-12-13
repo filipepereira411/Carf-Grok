@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel admin — CARF</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilo.css">
+  <link rel="stylesheet" href="/css/anuncios.css">
+  <script src="/js/site.js" defer></script>
+  <script src="/js/totp.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/vendor/qrcode.js" defer></script>
+  <script src="/js/seguranca.js" defer></script>
+  <script src="/js/fotos.js" defer></script>
+  <script src="/js/anuncios.js" defer></script>
+  <script src="/js/dados.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="/index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <nav class="nav aberto" aria-label="Navegação admin">
+        <a href="/index.html">Site</a>
+        <a href="/mercado.sim.html">Mercado</a>
+        <a href="/aifilipe.html">AI Filipe</a>
+        <a href="/test-drive-virtual.html">Test Drive</a>
+        <a href="/lojas.html">Lojas</a>
+        <a href="#" id="btn-sair">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap">
+        <p class="eyebrow">Painel de administração</p>
+        <h1 class="h2">Bem-vindo, <span id="nome-admin">admin</span>.</h1>
+        <p class="lead lead--espaco">Gestão local (demonstração). As contas e reservas vivem no armazenamento deste navegador.</p>
+
+        <div class="grelha-modelos" style="margin-top:30px">
+          <article class="cartao-modelo">
+            <p class="cartao-modelo__etiqueta">Contas</p>
+            <h3>Utilizadores registados</h3>
+            <div id="lista-contas" class="cartao-modelo__desc" style="margin-top:14px">A carregar…</div>
+          </article>
+
+          <article class="cartao-modelo">
+            <p class="cartao-modelo__etiqueta">Convite</p>
+            <h3>Link de registo admin</h3>
+            <p class="cartao-modelo__desc" style="margin-top:14px">Partilha este link apenas com quem deve ter acesso admin.</p>
+            <div class="caixa-aviso" style="margin-top:14px;word-break:break-all">
+              <code id="link-convite"></code>
+            </div>
+            <div class="cartao-modelo__rodape">
+              <button class="btn btn--fantasma" type="button" id="btn-copiar">Copiar link</button>
+            </div>
+          </article>
+
+          <article class="cartao-modelo" data-seguranca data-login="/admin/login.html">
+            <p class="cartao-modelo__etiqueta">Segurança</p>
+            <h3>Verificação em dois passos</h3>
+            <div class="cartao-modelo__desc" data-seguranca-corpo style="margin-top:12px">A carregar…</div>
+          </article>
+        </div>
+
+        <div class="painel" style="margin-top:28px">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
+            <div>
+              <p class="eyebrow">Reservas</p>
+              <h2 class="h3" style="margin-top:6px">Gestão de reservas</h2>
+              <p class="resumo__nota" id="resumo-reservas" style="margin-top:8px">A carregar…</p>
+            </div>
+            <div class="hero__acoes">
+              <button class="btn btn--fantasma" type="button" id="btn-exportar">Exportar JSON</button>
+              <button class="btn btn--fantasma" type="button" id="btn-apagar-todas">Apagar todas</button>
+            </div>
+          </div>
+
+          <div class="grelha-2" style="margin-top:20px;align-items:start">
+            <div>
+              <div id="lista-reservas" style="display:grid;gap:10px"></div>
+            </div>
+            <div class="caixa-aviso" id="detalhe-reserva">
+              <strong>Detalhe da reserva</strong>
+              <p class="resumo__nota" style="margin-top:8px">Seleciona uma reserva para ver detalhes e gerir o estado.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="painel" style="margin-top:28px">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
+            <div>
+              <p class="eyebrow">Classificados</p>
+              <h2 class="h3" style="margin-top:6px">Anúncios com fotos</h2>
+              <p class="resumo__nota" id="resumo-anuncios" style="margin-top:8px">A carregar…</p>
+            </div>
+            <div class="hero__acoes">
+              <a class="btn btn--fantasma" href="/anuncios.html">Ver site</a>
+              <a class="btn btn--fantasma" href="/anunciar.html">Publicar anúncio</a>
+            </div>
+          </div>
+          <div id="lista-anuncios-admin" class="lista-anuncios" style="margin-top:18px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span>CARF STAND (FLDA) · Estrada dos Luizes, 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var conta = window.CARFAuth && window.CARFAuth.exigir("admin", "/admin/login.html");
+      if (!conta) return;
+      document.getElementById("nome-admin").textContent = conta.nome.split(/\s+/)[0];
+
+      document.getElementById("btn-sair").addEventListener("click", function (e) {
+        e.preventDefault();
+        window.CARFAuth.sair();
+        window.location.href = "/admin/login.html";
+      });
+
+      var link = new URL("/admin/registo.html?convite=" + encodeURIComponent(window.CARFAuth.CONVITE_ADMIN), window.location.origin).href;
+      document.getElementById("link-convite").textContent = link;
+      document.getElementById("btn-copiar").addEventListener("click", async function () {
+        try { await navigator.clipboard.writeText(link); this.textContent = "Copiado"; }
+        catch (e) { window.prompt("Copia o link:", link); }
+      });
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+
+      // Contas
+      var contas = window.CARFAuth.listarContas();
+      var alvoContas = document.getElementById("lista-contas");
+      if (!contas.length) {
+        alvoContas.textContent = "Sem contas registadas.";
+      } else {
+        alvoContas.innerHTML = "<ul class='lista-specs' style='margin:0'>" + contas.map(function (c) {
+          return "<li><span>" + esc(c.nome) + " <small style='color:#888'>(" + esc(c.papel) + ")</small></span><span>" + esc(c.email) + "</span></li>";
+        }).join("") + "</ul>";
+      }
+
+      // Reservas
+      var CHAVE_RESERVAS = "carf:reservas";
+      var ESTADOS = ["pendente", "contactado", "confirmada", "entregue", "cancelada"];
+      var reservaSelecionada = null;
+
+      function lerReservas() {
+        try {
+          var r = JSON.parse(localStorage.getItem(CHAVE_RESERVAS) || "[]");
+          return Array.isArray(r) ? r : [];
+        } catch (e) { return []; }
+      }
+      function guardarReservas(lista) {
+        localStorage.setItem(CHAVE_RESERVAS, JSON.stringify(lista));
+      }
+      function fmtData(iso) {
+        try { return new Date(iso).toLocaleString("pt-PT"); } catch (e) { return iso || "—"; }
+      }
+
+      function renderLista() {
+        var reservas = lerReservas();
+        var alvo = document.getElementById("lista-reservas");
+        var resumo = document.getElementById("resumo-reservas");
+        resumo.textContent = reservas.length + " reserva(s) neste navegador.";
+        if (!reservas.length) {
+          alvo.innerHTML = "<p class='resumo__nota'>Sem reservas.</p>";
+          renderDetalhe(null);
+          return;
+        }
+        alvo.innerHTML = reservas.slice().reverse().map(function (r) {
+          var ativa = reservaSelecionada === r.id ? " style='border-color:rgba(227,154,74,.7)'" : "";
+          return "<button type='button' class='caixa-aviso' data-id='" + esc(r.id) + "'" + ativa +
+            " style='text-align:left;cursor:pointer;width:100%" + (reservaSelecionada === r.id ? ";border-color:rgba(227,154,74,.7)" : "") + "'>" +
+            "<strong>" + esc(r.modelo || "CARF") + "</strong> <span style='color:#c8a87a'>· " + esc(r.estado || "pendente") + "</span>" +
+            "<div class='resumo__nota' style='margin-top:6px'>" + esc(r.nome || "Cliente") + " · " + esc(r.email || "") + "</div>" +
+            "<div class='resumo__nota'>" + esc(r.id || "") + " · " + esc(fmtData(r.criadaEm)) + "</div>" +
+            "</button>";
+        }).join("");
+        alvo.querySelectorAll("[data-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            reservaSelecionada = btn.getAttribute("data-id");
+            renderLista();
+            renderDetalhe(reservaSelecionada);
+          });
+        });
+      }
+
+      function renderDetalhe(id) {
+        var caixa = document.getElementById("detalhe-reserva");
+        var reservas = lerReservas();
+        var r = reservas.find(function (x) { return x.id === id; });
+        if (!r) {
+          caixa.innerHTML = "<strong>Detalhe da reserva</strong><p class='resumo__nota' style='margin-top:8px'>Seleciona uma reserva para ver detalhes e gerir o estado.</p>";
+          return;
+        }
+        var cfg = r.configuracao || {};
+        var cfgTxt = [cfg.cor && ("cor " + cfg.cor), cfg.jantes && ("jantes " + cfg.jantes), cfg.interior && ("interior " + cfg.interior), cfg.pack && cfg.pack !== "nenhum" && ("pack " + cfg.pack)].filter(Boolean).join(" · ") || "Sem configuração guardada";
+        caixa.innerHTML =
+          "<strong>" + esc(r.modelo || "CARF") + "</strong>" +
+          "<p class='resumo__nota' style='margin-top:8px'>Ref.: " + esc(r.id) + "</p>" +
+          "<ul class='lista-specs' style='margin-top:14px'>" +
+            "<li><span>Nome</span><span>" + esc(r.nome || "—") + "</span></li>" +
+            "<li><span>Email</span><span>" + esc(r.email || "—") + "</span></li>" +
+            "<li><span>Telefone</span><span>" + esc(r.telefone || "—") + "</span></li>" +
+            "<li><span>Distrito</span><span>" + esc(r.distrito || "—") + "</span></li>" +
+            "<li><span>Entrega</span><span>" + esc(r.entrega || "—") + "</span></li>" +
+            "<li><span>Estado</span><span>" + esc(r.estado || "pendente") + "</span></li>" +
+            "<li><span>Criada</span><span>" + esc(fmtData(r.criadaEm)) + "</span></li>" +
+          "</ul>" +
+          "<p class='resumo__nota' style='margin-top:14px'><strong>Configuração:</strong> " + esc(cfgTxt) + "</p>" +
+          (r.observacoes ? "<p class='resumo__nota' style='margin-top:8px'><strong>Observações:</strong> " + esc(r.observacoes) + "</p>" : "") +
+          "<div class='campo' style='margin-top:16px'><label for='estado-reserva'>Alterar estado</label>" +
+            "<select id='estado-reserva'>" + ESTADOS.map(function (e) {
+              return "<option value='" + e + "'" + ((r.estado || "pendente") === e ? " selected" : "") + ">" + e + "</option>";
+            }).join("") + "</select></div>" +
+          "<div class='hero__acoes' style='margin-top:14px'>" +
+            "<button class='btn btn--fantasma' type='button' id='btn-guardar-estado'>Guardar estado</button>" +
+            "<button class='btn btn--fantasma' type='button' id='btn-apagar-reserva'>Apagar reserva</button>" +
+          "</div>";
+
+        document.getElementById("btn-guardar-estado").addEventListener("click", function () {
+          var novo = document.getElementById("estado-reserva").value;
+          var lista = lerReservas();
+          var item = lista.find(function (x) { return x.id === id; });
+          if (!item) return;
+          item.estado = novo;
+          item.atualizadaEm = new Date().toISOString();
+          guardarReservas(lista);
+          renderLista();
+          renderDetalhe(id);
+        });
+
+        document.getElementById("btn-apagar-reserva").addEventListener("click", function () {
+          if (!window.confirm("Apagar esta reserva?")) return;
+          var lista = lerReservas().filter(function (x) { return x.id !== id; });
+          guardarReservas(lista);
+          reservaSelecionada = null;
+          renderLista();
+        });
+      }
+
+      document.getElementById("btn-exportar").addEventListener("click", function () {
+        var dados = JSON.stringify(lerReservas(), null, 2);
+        var blob = new Blob([dados], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "carf-reservas.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("btn-apagar-todas").addEventListener("click", function () {
+        if (!window.confirm("Apagar todas as reservas deste navegador?")) return;
+        guardarReservas([]);
+        reservaSelecionada = null;
+        renderLista();
+      });
+
+      function renderAnuncios() {
+        var alvoA = document.getElementById("lista-anuncios-admin");
+        if (!alvoA || !window.CARFDados) return;
+        alvoA.innerHTML = "<p class='resumo__nota'>A carregar…</p>";
+        window.CARFDados.semear().then(function () {
+          return window.CARFDados.listar();
+        }).then(function (listaA) {
+          document.getElementById("resumo-anuncios").textContent =
+            listaA.length + " anúncio(s) · " + window.CARFDados.descricaoModo();
+          if (!listaA.length) {
+            alvoA.innerHTML = "<p class='resumo__nota'>Sem anúncios publicados.</p>";
+            return;
+          }
+          alvoA.innerHTML = listaA.map(function (a) {
+            var n = (a.fotos || []).length;
+            var capa = n ? a.fotos[0] : null;
+            var midia = !capa
+              ? "<div class='cartao-anuncio__semfoto'>Sem fotos</div>"
+              : capa.src
+                ? "<img src='" + esc(capa.src) + "' alt='Foto do anúncio' loading='lazy'>"
+                : "<div class='cartao-anuncio__semfoto' data-foto='" + esc(capa.id) + "'>A carregar…</div>";
+            return "<article class='cartao-anuncio'>" +
+              "<a class='cartao-anuncio__foto' href='/detalhes.html?id=" + encodeURIComponent(a.id) + "'>" +
+                midia +
+                "<span class='etiqueta-estado'>" + esc(a.estado || "publicado") + "</span>" +
+                (n ? "<span class='contagem-fotos'>" + n + (n === 1 ? " foto" : " fotos") + "</span>" : "") +
+              "</a>" +
+              "<div class='cartao-anuncio__corpo'>" +
+                "<span class='cartao-anuncio__preco'>" + esc(window.CARFAnuncios.euro(a.preco)) + "</span>" +
+                "<strong class='cartao-anuncio__titulo'>" + esc(a.titulo) + "</strong>" +
+                "<span class='cartao-anuncio__meta'>" + esc(a.autorNome || "—") + " · " + esc(a.distrito) + "</span>" +
+                "<div class='hero__acoes' style='margin-top:10px'>" +
+                  "<a class='btn btn--fantasma' href='/detalhes.html?id=" + encodeURIComponent(a.id) + "'>Ver</a>" +
+                  "<button class='btn btn--fantasma' type='button' data-apagar='" + esc(a.id) + "'>Apagar</button>" +
+                "</div>" +
+              "</div>" +
+            "</article>";
+          }).join("");
+
+          alvoA.querySelectorAll("[data-foto]").forEach(function (caixa) {
+            var idFoto = caixa.getAttribute("data-foto");
+            if (!idFoto) return;
+            window.CARFFotos.url(idFoto).then(function (url) {
+              if (!url) return;
+              var img = document.createElement("img");
+              img.alt = "Foto do anúncio";
+              img.src = url;
+              caixa.replaceWith(img);
+            });
+          });
+
+          alvoA.querySelectorAll("[data-apagar]").forEach(function (b) {
+            b.addEventListener("click", async function () {
+              if (!window.confirm("Apagar este anúncio e as suas fotos?")) return;
+              try {
+                await window.CARFDados.remover(b.getAttribute("data-apagar"));
+                renderAnuncios();
+              } catch (erro) {
+                window.alert(erro.message || "Não foi possível apagar o anúncio.");
+              }
+            });
+          });
+        }).catch(function (erro) {
+          alvoA.innerHTML = "<p class='resumo__nota'>" + esc(erro.message || "Não foi possível carregar os anúncios.") + "</p>";
+        });
+      }
+      renderAnuncios();
+
+      renderLista();
+    });
+  </script>
+</body>
+</html>

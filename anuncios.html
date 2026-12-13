@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anúncios — CARF</title>
+  <meta name="description" content="Classificados CARF: compra e vende automóveis elétricos com fotos, publicados por clientes e pela equipa CARF.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/anuncios.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/fotos.js" defer></script>
+  <script src="js/anuncios.js" defer></script>
+  <script src="js/dados.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+      <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+        <a href="modelos.html">Modelos</a>
+        <a href="tecnologia.html">Tecnologia</a>
+        <a href="mercado.sim.html">Mercado</a>
+        <a href="aifilipe.html">AI Filipe</a>
+        <a href="configurador.html">Configurador</a>
+        <a href="test-drive-virtual.html">Test Drive</a>
+        <a href="lojas.html">Lojas</a>
+        <a href="login.html">Entrar</a>
+        <a class="nav__cta" href="reservar.html">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap">
+        <p class="eyebrow">Classificados CARF</p>
+        <h1 class="h2">Anúncios com fotos.</h1>
+        <p class="lead lead--espaco">Carros publicados por clientes e pela equipa CARF. Vê as fotos, compara e fala diretamente com quem vende.</p>
+
+        <div class="hero__acoes" style="margin-top:20px">
+          <a class="btn" href="anunciar.html" id="cta-publicar">Publicar anúncio</a>
+          <a class="btn btn--fantasma" href="mercado.sim.html">Mercado (simulação)</a>
+        </div>
+        <p class="resumo__nota" id="estado-sessao" style="margin-top:10px"></p>
+
+        <div class="painel" style="margin-top:26px">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+            <div class="campo" style="flex:1;min-width:220px">
+              <label for="filtro-texto">Procurar</label>
+              <input id="filtro-texto" type="search" placeholder="Modelo, título, distrito…" autocomplete="off">
+            </div>
+            <div class="campo" style="min-width:200px">
+              <label for="filtro-modelo">Modelo</label>
+              <select id="filtro-modelo">
+                <option value="">Todos</option>
+              </select>
+            </div>
+            <div class="campo" style="min-width:180px">
+              <label for="filtro-ordem">Ordenar</label>
+              <select id="filtro-ordem">
+                <option value="recentes">Mais recentes</option>
+                <option value="preco-asc">Preço: mais baixo</option>
+                <option value="preco-desc">Preço: mais alto</option>
+                <option value="km">Menos km</option>
+              </select>
+            </div>
+          </div>
+          <p class="resumo__nota" id="contagem" style="margin-top:14px">A carregar…</p>
+          <p class="resumo__nota" id="fonte-dados" style="margin-top:4px"></p>
+        </div>
+
+        <div class="lista-anuncios" id="lista" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a> · <a href="tel:+351928037083">928 037 083</a> · CARF STAND (FLDA), Estrada dos Luizes 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var lista = document.getElementById("lista");
+      var contagem = document.getElementById("contagem");
+      var sessao = document.getElementById("estado-sessao");
+      var conta = window.CARFAuth ? window.CARFAuth.atual() : null;
+
+      if (conta) {
+        sessao.textContent = "Sessão: " + conta.nome + " (" + (conta.papel === "admin" ? "administrador" : "cliente") + "). Podes publicar e gerir os teus anúncios.";
+        document.getElementById("cta-publicar").textContent = "Publicar anúncio";
+      } else {
+        sessao.innerHTML = "Para publicar fotos e gerir anúncios, <a class='link-seta' href='login.html'>entra na tua conta</a> (cliente) ou usa o acesso de administração.";
+        document.getElementById("cta-publicar").textContent = "Entrar para publicar";
+        document.getElementById("cta-publicar").setAttribute("href", "login.html?next=anunciar");
+      }
+
+      var filtroTexto = document.getElementById("filtro-texto");
+      var filtroModelo = document.getElementById("filtro-modelo");
+      var filtroOrdem = document.getElementById("filtro-ordem");
+      var todos = [];
+
+      function carregar() {
+        contagem.textContent = "A carregar…";
+        window.CARFDados.semear().then(function () {
+          return window.CARFDados.listar();
+        }).then(function (itens) {
+          todos = itens;
+          document.getElementById("fonte-dados").textContent = window.CARFDados.descricaoModo();
+          render();
+        }).catch(function (erro) {
+          contagem.textContent = "Não foi possível carregar os anúncios.";
+          lista.innerHTML = "<div class='painel' style='grid-column:1/-1'><p class='resumo__nota'>" +
+            esc(erro.message || "Erro ao contactar o servidor.") + "</p></div>";
+        });
+      }
+
+      window.CARFAnuncios.MODELOS.forEach(function (m) {
+        var o = document.createElement("option");
+        o.value = m;
+        o.textContent = m;
+        filtroModelo.appendChild(o);
+      });
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+
+      function etiqueta(a) {
+        if (a.estado === "vendido") return "<span class='etiqueta-estado etiqueta-estado--vendido'>Vendido</span>";
+        if (a.estado === "reservado") return "<span class='etiqueta-estado etiqueta-estado--reservado'>Reservado</span>";
+        return "";
+      }
+
+      function render() {
+        var texto = filtroTexto.value.trim().toLowerCase();
+        var modelo = filtroModelo.value;
+        var ordem = filtroOrdem.value;
+        var itens = todos.filter(function (a) {
+          if (modelo && a.modelo !== modelo) return false;
+          if (!texto) return true;
+          return (a.titulo + " " + a.modelo + " " + a.distrito + " " + a.descricao).toLowerCase().indexOf(texto) >= 0;
+        });
+
+        itens.sort(function (a, b) {
+          if (ordem === "preco-asc") return a.preco - b.preco;
+          if (ordem === "preco-desc") return b.preco - a.preco;
+          if (ordem === "km") return a.km - b.km;
+          return String(b.criadoEm || "").localeCompare(String(a.criadoEm || ""));
+        });
+
+        contagem.textContent = itens.length ? itens.length + " anúncio(s) publicado(s)." : "Sem anúncios para estes filtros.";
+
+        if (!itens.length) {
+          lista.innerHTML = "<div class='painel' style='grid-column:1/-1'><p class='resumo__nota'>Ainda não há anúncios. Sê o primeiro a publicar um CARF com fotos.</p><div class='hero__acoes' style='margin-top:14px'><a class='btn' href='anunciar.html'>Publicar anúncio</a></div></div>";
+          return;
+        }
+
+        lista.innerHTML = itens.map(function (a) {
+          var n = (a.fotos || []).length;
+          var capa = n ? a.fotos[0] : null;
+          var midia = !capa
+            ? "<div class='cartao-anuncio__semfoto'>Sem fotos</div>"
+            : capa.src
+              ? "<img src='" + esc(capa.src) + "' alt='Foto do anúncio' loading='lazy'>"
+              : "<div class='cartao-anuncio__semfoto' data-foto='" + esc(capa.id) + "'>A carregar foto…</div>";
+          return "<a class='cartao-anuncio' href='detalhes.html?id=" + encodeURIComponent(a.id) + "'>" +
+            "<div class='cartao-anuncio__foto'>" +
+              midia +
+              etiqueta(a) +
+              (n ? "<span class='contagem-fotos'>" + n + (n === 1 ? " foto" : " fotos") + "</span>" : "") +
+            "</div>" +
+            "<div class='cartao-anuncio__corpo'>" +
+              "<span class='cartao-anuncio__preco'>" + esc(window.CARFAnuncios.euro(a.preco)) + "</span>" +
+              "<strong class='cartao-anuncio__titulo'>" + esc(a.titulo) + "</strong>" +
+              "<span class='cartao-anuncio__meta'>" + esc(a.ano) + " · " + esc(window.CARFAnuncios.km(a.km)) + " · " + esc(a.distrito) + "</span>" +
+            "</div>" +
+          "</a>";
+        }).join("");
+
+        lista.querySelectorAll("[data-foto]").forEach(function (caixa) {
+          var id = caixa.getAttribute("data-foto");
+          if (!id) return;
+          window.CARFFotos.url(id).then(function (url) {
+            if (!url) return;
+            var img = document.createElement("img");
+            img.alt = "Foto do anúncio";
+            img.loading = "lazy";
+            img.src = url;
+            caixa.replaceWith(img);
+          });
+        });
+      }
+
+      filtroTexto.addEventListener("input", render);
+      filtroModelo.addEventListener("change", render);
+      filtroOrdem.addEventListener("change", render);
+      carregar();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interruptor de acesso — AI Filipe</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <nav class="nav aberto" id="nav-principal" aria-label="Navegação principal">
+        <a href="aifilipe.html">AI Filipe</a>
+        <a href="index.html">Site</a>
+        <a href="login.html">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap auth-wrap">
+        <p class="eyebrow">AI Filipe · privacidade</p>
+        <h1 class="h2">Interruptor de acesso ao PC.</h1>
+        <p class="lead lead--espaco">Controla a permissão local que o AI Filipe usa neste navegador. Podes desligar a qualquer momento.</p>
+
+        <div class="painel" style="margin-top:26px">
+          <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap">
+            <div>
+              <p class="eyebrow">Estado atual</p>
+              <h2 class="h3" id="estado-texto" style="margin-top:6px">Desligado</h2>
+              <p class="resumo__nota" id="estado-detalhe" style="margin-top:8px">O AI Filipe não tem permissão local.</p>
+            </div>
+            <button class="btn" type="button" id="btn-alternar" aria-pressed="false">Ligar acesso</button>
+          </div>
+
+          <div class="caixa-aviso" style="margin-top:20px">
+            <strong>O que isto faz</strong>
+            <ul class="resumo__nota" style="margin-top:8px;padding-left:18px">
+              <li>Guarda uma permissão local neste navegador (chave <code>carf:pc-access</code>).</li>
+              <li>Mostra o estado no AI Filipe e permite ações de demonstração.</li>
+            </ul>
+            <p class="resumo__nota" style="margin-top:12px"><strong>Importante:</strong> um site estático não consegue, por si só, controlar o teu PC. Para acesso real seria necessário um agente instalado no computador e um servidor com autenticação — algo separado e que deve ser configurado com cuidado.</p>
+          </div>
+
+          <div class="hero__acoes" style="margin-top:20px">
+            <button class="btn btn--fantasma" type="button" id="btn-demo">Executar ação demo</button>
+            <a class="btn btn--fantasma" href="aifilipe.html">Voltar ao AI Filipe</a>
+          </div>
+          <p class="avisos" id="resultado" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span>CARF STAND (FLDA) · Estrada dos Luizes, 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var CHAVE = "carf:pc-access";
+      var texto = document.getElementById("estado-texto");
+      var detalhe = document.getElementById("estado-detalhe");
+      var botao = document.getElementById("btn-alternar");
+      var resultado = document.getElementById("resultado");
+
+      function ligado() { return localStorage.getItem(CHAVE) === "on"; }
+
+      function render() {
+        var on = ligado();
+        texto.textContent = on ? "Ligado" : "Desligado";
+        detalhe.textContent = on
+          ? "O AI Filipe tem permissão local neste navegador."
+          : "O AI Filipe não tem permissão local.";
+        botao.textContent = on ? "Desligar acesso" : "Ligar acesso";
+        botao.setAttribute("aria-pressed", on ? "true" : "false");
+        resultado.textContent = "";
+      }
+
+      botao.addEventListener("click", function () {
+        localStorage.setItem(CHAVE, ligado() ? "off" : "on");
+        render();
+      });
+
+      document.getElementById("btn-demo").addEventListener("click", function () {
+        if (!ligado()) {
+          resultado.textContent = "Liga primeiro o acesso para executar a ação demo.";
+          return;
+        }
+        resultado.textContent = "Ação demo executada localmente (simulação). Nenhum controlo real do PC foi efetuado.";
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mercado CARF — comprar e vender (simulação)</title>
+  <meta name="description" content="Simulação do mercado CARF: compra e venda de automóveis elétricos com mapa interativo de Portugal, carteira virtual e histórico de transações.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <style>
+    .sim-nota { border: 1px solid rgba(227,154,74,.32); border-radius: 12px; padding: 12px 16px; font-size: 13px; color: var(--muted); background: rgba(227,154,74,.06); }
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
+    .filtros .campo { gap: 5px; }
+    .filtros .campo label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .filtros select { padding: 9px 12px; font-size: 13.5px; }
+    .filtros .vazio { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+    .form-vender { display: grid; gap: 16px; }
+    .garagem { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .garagem li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: 9px; }
+    .garagem li span { color: var(--muted); font-size: 12.5px; }
+    .garagem li b { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+      <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+        <a href="modelos.html">Modelos</a>
+        <a href="tecnologia.html">Tecnologia</a>
+        <a href="mercado.sim.html" aria-current="page">Mercado</a>
+        <a href="aifilipe.html">AI Filipe</a>
+        <a href="configurador.html">Configurador</a>
+        <a href="test-drive-virtual.html">Test Drive</a>
+        <a href="lojas.html">Lojas</a>
+        <a href="login.html">Entrar</a>
+        <a class="nav__cta" href="reservar.html">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap">
+        <p class="eyebrow">Mercado CARF · simulação</p>
+        <h1 class="h2">Comprar e vender, no mapa.</h1>
+        <p class="lead lead--espaco">
+          Um mercado paralelo de CARF usados e novos, espalhados por Portugal continental.
+          Compra com saldo virtual, publica o teu carro e vê tudo a aparecer no mapa.
+          Nada é enviado para servidores: a simulação vive no teu navegador.
+        </p>
+
+        <div class="carteira">
+          <div class="carteira__grupo">
+            <div class="carteira__item">Carteira virtual<b id="saldo">75 000 €</b></div>
+            <div class="carteira__item">Na garagem<b id="total-garagem">0</b></div>
+            <div class="carteira__item">Anúncios ativos<b id="total-anuncios">0</b></div>
+            <div class="carteira__item">Mês simulado<b id="mes-sim">0</b></div>
+          </div>
+          <div class="carteira__acoes">
+            <button class="btn btn--fantasma" type="button" id="btn-saldo">+ 25 000 €</button>
+            <button class="btn btn--fantasma" type="button" id="btn-mes">Avançar 1 mês</button>
+            <button class="btn btn--fantasma" type="button" id="btn-reiniciar">Reiniciar</button>
+          </div>
+        </div>
+
+        <p class="sim-nota" id="aviso" role="status" aria-live="polite">
+          Simulação local. Os preços depreciam quando avanças o mês; o saldo é fictício.
+        </p>
+
+        <div class="painel" style="margin-top:18px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap">
+          <div>
+            <p class="eyebrow">Classificados</p>
+            <h2 class="h3" style="margin-top:6px">Anúncios com fotos</h2>
+            <p class="resumo__nota" style="margin-top:8px">A simulação é aqui. Para publicar o teu CARF com fotos, usa os classificados.</p>
+          </div>
+          <div class="hero__acoes">
+            <a class="btn" href="anuncios.html">Ver anúncios</a>
+            <a class="btn btn--fantasma" href="anunciar.html">Publicar com fotos</a>
+          </div>
+        </div>
+
+        <div class="mercado">
+          <div>
+            <div class="mapa-caixa">
+              <svg id="mapa" class="mapa" viewBox="20 50 500 810" role="img"
+                   aria-label="Mapa de Portugal continental com os anúncios CARF">
+                <path class="pais"
+                      d="M120 67 L126 96 L135 147 L148 184 L152 266 L122 344 L91 432 L46 470 L41 534
+                         L81 573 L117 605 L120 696 L109 845 L257 845 L332 818 L323 773 L368 547 L338 466
+                         L392 397 L352 282 L426 78 L497 128 L277 77 Z"/>
+                <g id="cidades" aria-hidden="true"></g>
+                <g id="pinos"></g>
+              </svg>
+              <div class="mapa__legenda">
+                <span><i class="ponto-ouro"></i>Anúncio de outro proprietário</span>
+                <span><i class="ponto-verde"></i>O teu anúncio</span>
+                <span>Portugal continental</span>
+              </div>
+            </div>
+
+            <div class="painel-anuncio" id="detalhe" hidden>
+              <div class="painel-anuncio__topo">
+                <h3 id="detalhe-nome">—</h3>
+                <div class="painel-anuncio__preco" id="detalhe-preco">—</div>
+              </div>
+              <div class="painel-anuncio__meta" id="detalhe-meta"></div>
+              <div class="carteira__acoes" id="detalhe-acoes"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="filtros">
+              <div class="campo">
+                <label for="filtro-modelo">Modelo</label>
+                <select id="filtro-modelo">
+                  <option value="">Todos</option>
+                  <option value="one">CARF ONE</option>
+                  <option value="atlantico">CARF ATLÂNTICO</option>
+                  <option value="minho">CARF MINHO</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="filtro-ordem">Ordenar</label>
+                <select id="filtro-ordem">
+                  <option value="preco-asc">Preço ↑</option>
+                  <option value="preco-desc">Preço ↓</option>
+                  <option value="km">Menos km</option>
+                  <option value="ano">Mais recente</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="filtro-saldo">Filtro</label>
+                <select id="filtro-saldo">
+                  <option value="">Todos</option>
+                  <option value="saldo">Só o que posso comprar</option>
+                  <option value="meus">Só os meus anúncios</option>
+                </select>
+              </div>
+              <span class="vazio" id="contagem"></span>
+            </div>
+            <div class="anuncios" id="lista" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccao seccao--linha" id="vender">
+      <div class="wrap">
+        <p class="eyebrow">Vender</p>
+        <h2 class="h2">Põe o teu CARF no mapa.</h2>
+        <p class="lead lead--espaco">Indica o modelo, o ano e os quilómetros. Sugerimos um preço com base na depreciação — podes ajustá-lo antes de publicar.</p>
+
+        <div class="bloco-duplo bloco-duplo--espaco">
+          <form class="formulario form-vender" id="form-vender" novalidate>
+            <div class="duplo">
+              <div class="campo">
+                <label for="v-modelo">Modelo</label>
+                <select id="v-modelo" required>
+                  <option value="one">CARF ONE</option>
+                  <option value="atlantico">CARF ATLÂNTICO</option>
+                  <option value="minho">CARF MINHO</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="v-ano">Ano</label>
+                <select id="v-ano" required>
+                  <option>2027</option>
+                  <option selected>2026</option>
+                  <option>2025</option>
+                  <option>2024</option>
+                  <option>2023</option>
+                </select>
+              </div>
+            </div>
+            <div class="duplo">
+              <div class="campo">
+                <label for="v-km">Quilómetros</label>
+                <input id="v-km" type="number" inputmode="numeric" min="0" max="400000" step="100" value="12000" required>
+              </div>
+              <div class="campo">
+                <label for="v-distrito">Distrito</label>
+                <select id="v-distrito" required></select>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="v-preco">Preço pedido (€)</label>
+              <div class="duplo duplo--junto">
+                <input id="v-preco" type="number" inputmode="numeric" min="1000" step="100" required>
+                <button class="btn btn--fantasma" type="button" id="btn-sugerir">Sugerir preço</button>
+              </div>
+              <p class="campo__ajuda">O valor sugerido é apenas indicativo e não é usado em nenhuma avaliação oficial.</p>
+            </div>
+            <p class="avisos" id="aviso-vender" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit">Publicar anúncio no mapa</button>
+          </form>
+
+          <div>
+            <div class="painel painel--espaco">
+              <h3 class="h3 painel__titulo">Garagem</h3>
+              <ul class="garagem" id="garagem"></ul>
+            </div>
+            <div class="painel">
+              <h3 class="h3 painel__titulo">Movimentos</h3>
+              <ul class="lista-transacoes" id="transacoes"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span>CARF STAND (FLDA) · Estrada dos Luizes, 17, 2070-388 Pontével · <a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a> · <a href="tel:+351928037083">928 037 083</a></span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+  <script>
+  /* CARF — mercado.sim : compra, venda e mapa (tudo local) */
+  (function () {
+    "use strict";
+
+    var CHAVE = "carf:sim";
+    var ANO_ATUAL = 2026;
+
+    var MODELOS = {
+      one: { nome: "CARF ONE", preco: 54900, img: "img/carf-one.svg" },
+      atlantico: { nome: "CARF ATLÂNTICO", preco: 62400, img: "img/carf-atlantico.svg" },
+      minho: { nome: "CARF MINHO", preco: 29900, img: "img/carf-minho.svg" }
+    };
+
+    var DISTRITOS = {
+      "Lisboa": [38.72, -9.14],
+      "Porto": [41.15, -8.61],
+      "Braga": [41.55, -8.42],
+      "Coimbra": [40.21, -8.43],
+      "Faro": [37.02, -7.93],
+      "Setúbal": [38.52, -8.89],
+      "Aveiro": [40.64, -8.65],
+      "Leiria": [39.74, -8.81],
+      "Viseu": [40.66, -7.91],
+      "Évora": [38.57, -7.91],
+      "Santarém": [39.24, -8.69],
+      "Viana do Castelo": [41.69, -8.83],
+      "Bragança": [41.81, -6.76],
+      "Guarda": [40.54, -7.27],
+      "Castelo Branco": [39.82, -7.50],
+      "Portalegre": [39.29, -7.43],
+      "Beja": [38.02, -7.86],
+      "Vila Real": [41.30, -7.74]
+    };
+
+    var CIDADES = [
+      ["Lisboa", 38.72, -9.14],
+      ["Porto", 41.15, -8.61],
+      ["Coimbra", 40.21, -8.43],
+      ["Faro", 37.02, -7.93]
+    ];
+
+    var ANUNCIOS_INICIAIS = [
+      { modelo: "one", ano: 2027, km: 12400, preco: 49800, distrito: "Lisboa", dono: "Rui Almeida", cor: "Cinza Granito" },
+      { modelo: "atlantico", ano: 2027, km: 8900, preco: 58900, distrito: "Porto", dono: "Marta Sousa", cor: "Azul Atlântico" },
+      { modelo: "minho", ano: 2026, km: 21500, preco: 24500, distrito: "Braga", dono: "João Pinto", cor: "Branco Neve" },
+      { modelo: "one", ano: 2026, km: 34800, preco: 44200, distrito: "Coimbra", dono: "Sofia Matos", cor: "Preto Vulcano" },
+      { modelo: "minho", ano: 2027, km: 3200, preco: 27900, distrito: "Faro", dono: "Diogo Reis", cor: "Cobre Douro" },
+      { modelo: "atlantico", ano: 2026, km: 18400, preco: 55000, distrito: "Setúbal", dono: "Inês Rocha", cor: "Branco Neve" },
+      { modelo: "one", ano: 2027, km: 0, preco: 56900, distrito: "Aveiro", dono: "CARF Aveiro", cor: "Branco Neve", novo: true },
+      { modelo: "minho", ano: 2027, km: 0, preco: 30800, distrito: "Leiria", dono: "CARF Leiria", cor: "Azul Atlântico", novo: true }
+    ];
+
+    var eur = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+    var num = new Intl.NumberFormat("pt-PT");
+
+    function euros(v) { return eur.format(Math.round(v)); }
+    function km(v) { return num.format(Math.round(v)) + " km"; }
+
+    function criarEstadoInicial() {
+      return {
+        saldo: 75000,
+        mes: 0,
+        carros: [],
+        transacoes: [{ tipo: "entrada", texto: "Saldo inicial da simulação", valor: 75000, quando: Date.now() }],
+        anuncios: ANUNCIOS_INICIAIS.map(function (a, i) {
+          return Object.assign({}, a, { id: "L" + (i + 1), meu: false });
+        }),
+        sequencia: ANUNCIOS_INICIAIS.length + 1
+      };
+    }
+
+    function carregar() {
+      try {
+        var dados = JSON.parse(localStorage.getItem(CHAVE) || "null");
+        if (dados && Array.isArray(dados.anuncios)) return dados;
+      } catch (erro) {
+        console.warn("Simulação anterior inválida; a recomeçar.", erro);
+      }
+      return criarEstadoInicial();
+    }
+
+    var estado = carregar();
+    var selecionado = null;
+
+    function guardar() {
+      try { localStorage.setItem(CHAVE, JSON.stringify(estado)); }
+      catch (erro) { console.warn("Não foi possível guardar a simulação.", erro); }
+    }
+
+    function aviso(texto, ok) {
+      var alvo = document.getElementById("aviso");
+      if (!alvo) return;
+      alvo.textContent = texto;
+      alvo.classList.toggle("ok", Boolean(ok));
+    }
+
+    function projeto(lat, lon) {
+      return [(lon + 9.7) * 145, (42.3 - lat) * 160];
+    }
+
+    function registar(tipo, texto, valor) {
+      estado.transacoes.unshift({ tipo: tipo, texto: texto, valor: valor, quando: Date.now() });
+      if (estado.transacoes.length > 40) estado.transacoes.length = 40;
+    }
+
+    /* ---------- mapa ---------- */
+
+    function desenharCidades() {
+      var g = document.getElementById("cidades");
+      if (!g) return;
+      g.textContent = "";
+      CIDADES.forEach(function (c) {
+        var p = projeto(c[1], c[2]);
+        var circulo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circulo.setAttribute("cx", p[0]);
+        circulo.setAttribute("cy", p[1]);
+        circulo.setAttribute("r", "1.8");
+        circulo.setAttribute("class", "cidade");
+        g.appendChild(circulo);
+
+        var texto = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        texto.setAttribute("x", p[0] + 6);
+        texto.setAttribute("y", p[1] + 3);
+        texto.setAttribute("class", "cidade-nome");
+        texto.textContent = c[0];
+        g.appendChild(texto);
+      });
+    }
+
+    function desenharPinos() {
+      var g = document.getElementById("pinos");
+      if (!g) return;
+      g.textContent = "";
+
+      estado.anuncios.forEach(function (a) {
+        var pos = DISTRITOS[a.distrito] || [39.5, -8];
+        var p = projeto(a.lat || pos[0], a.lon || pos[1]);
+
+        var grupo = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        grupo.setAttribute("class", "pino" + (a.meu ? " meu" : "") + (selecionado === a.id ? " ativo" : ""));
+        grupo.setAttribute("tabindex", "0");
+        grupo.setAttribute("role", "button");
+        grupo.setAttribute("aria-label", MODELOS[a.modelo].nome + " em " + a.distrito + ", " + euros(a.preco));
+
+        var halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        halo.setAttribute("cx", p[0]);
+        halo.setAttribute("cy", p[1]);
+        halo.setAttribute("r", "13");
+        halo.setAttribute("class", "halo");
+
+        var nucleo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        nucleo.setAttribute("cx", p[0]);
+        nucleo.setAttribute("cy", p[1]);
+        nucleo.setAttribute("r", "6");
+        nucleo.setAttribute("class", "nucleo");
+
+        var titulo = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        titulo.textContent = MODELOS[a.modelo].nome + " · " + a.distrito + " · " + euros(a.preco);
+
+        grupo.appendChild(halo);
+        grupo.appendChild(nucleo);
+        grupo.appendChild(titulo);
+        grupo.addEventListener("click", function () { selecionar(a.id); });
+        grupo.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selecionar(a.id); }
+        });
+
+        g.appendChild(grupo);
+      });
+    }
+
+    /* ---------- lista ---------- */
+
+    function anunciosVisiveis() {
+      var modelo = document.getElementById("filtro-modelo").value;
+      var filtro = document.getElementById("filtro-saldo").value;
+      var ordem = document.getElementById("filtro-ordem").value;
+
+      var lista = estado.anuncios.filter(function (a) {
+        if (modelo && a.modelo !== modelo) return false;
+        if (filtro === "saldo" && a.preco > estado.saldo) return false;
+        if (filtro === "meus" && !a.meu) return false;
+        return true;
+      });
+
+      var comparadores = {
+        "preco-asc": function (a, b) { return a.preco - b.preco; },
+        "preco-desc": function (a, b) { return b.preco - a.preco; },
+        "km": function (a, b) { return a.km - b.km; },
+        "ano": function (a, b) { return b.ano - a.ano || a.km - b.km; }
+      };
+      return lista.sort(comparadores[ordem] || comparadores["preco-asc"]);
+    }
+
+    function desenharLista() {
+      var lista = anunciosVisiveis();
+      var contentor = document.getElementById("lista");
+      contentor.textContent = "";
+
+      document.getElementById("contagem").textContent =
+        lista.length + (lista.length === 1 ? " anúncio" : " anúncios");
+
+      if (!lista.length) {
+        var vazio = document.createElement("p");
+        vazio.className = "caixa-aviso";
+        vazio.textContent = "Sem anúncios com estes filtros. Limpa o filtro ou avança um mês.";
+        contentor.appendChild(vazio);
+        return;
+      }
+
+      lista.forEach(function (a) {
+        var botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "anuncio" + (selecionado === a.id ? " ativo" : "");
+        botao.innerHTML =
+          '<div class="anuncio__topo">' +
+            '<span class="anuncio__nome">' + MODELOS[a.modelo].nome +
+              (a.meu ? ' <span class="anuncio__selo anuncio__selo--meu">o teu</span>' : "") +
+              (a.novo ? ' <span class="anuncio__selo anuncio__selo--novo">novo</span>' : "") +
+            "</span>" +
+            '<span class="anuncio__preco">' + euros(a.preco) + "</span>" +
+          "</div>" +
+          '<div class="anuncio__meta">' +
+            "<span>" + a.ano + "</span>" +
+            "<span>" + km(a.km) + "</span>" +
+            "<span>" + a.distrito + "</span>" +
+            "<span>" + a.dono + "</span>" +
+          "</div>";
+        botao.addEventListener("click", function () { selecionar(a.id); });
+        contentor.appendChild(botao);
+      });
+    }
+
+    /* ---------- detalhe ---------- */
+
+    function selecionar(id) {
+      selecionado = selecionado === id ? null : id;
+      desenharPinos();
+      desenharLista();
+      desenharDetalhe();
+    }
+
+    function donoAtual() {
+      return "Filipe Pereira";
+    }
+
+    function acrescentarAnuncio(modelo, ano, kms, preco, distrito, opcoes) {
+      var base = DISTRITOS[distrito] || [39.5, -8];
+      var desvio = function () { return (Math.random() - 0.5) * 1.1; };
+      var novo = Object.assign({
+        id: "L" + estado.sequencia++,
+        modelo: modelo,
+        ano: Number(ano),
+        km: Number(kms),
+        preco: Number(preco),
+        distrito: distrito,
+        dono: donoAtual(),
+        cor: "Branco Neve",
+        novo: Number(kms) === 0,
+        meu: true,
+        lat: base[0] + desvio(),
+        lon: base[1] + desvio(),
+        criadoEm: Date.now()
+      }, opcoes || {});
+      estado.anuncios.push(novo);
+      return novo;
+    }
+
+    function desenharDetalhe() {
+      var painel = document.getElementById("detalhe");
+      var anuncio = estado.anuncios.filter(function (a) { return a.id === selecionado; })[0];
+      if (!anuncio) { painel.hidden = true; return; }
+
+      painel.hidden = false;
+      document.getElementById("detalhe-nome").textContent = MODELOS[anuncio.modelo].nome + " · " + anuncio.distrito;
+      document.getElementById("detalhe-preco").textContent = euros(anuncio.preco);
+      document.getElementById("detalhe-meta").innerHTML =
+        "<span>Ano <b>" + anuncio.ano + "</b></span>" +
+        "<span>Quilómetros <b>" + km(anuncio.km) + "</b></span>" +
+        "<span>Estado <b>" + (anuncio.novo ? "Novo" : "Usado") + "</b></span>" +
+        "<span>Cor <b>" + anuncio.cor + "</b></span>" +
+        "<span>Proprietário <b>" + anuncio.dono + "</b></span>";
+
+      var acoes = document.getElementById("detalhe-acoes");
+      acoes.textContent = "";
+
+      if (anuncio.meu) {
+        var vender = document.createElement("button");
+        vender.type = "button";
+        vender.className = "btn";
+        vender.textContent = "Simular venda por " + euros(anuncio.preco);
+        vender.addEventListener("click", function () { venderAnuncio(anuncio); });
+        acoes.appendChild(vender);
+
+        var retirar = document.createElement("button");
+        retirar.type = "button";
+        retirar.className = "btn btn--fantasma";
+        retirar.textContent = "Retirar anúncio";
+        retirar.addEventListener("click", function () {
+          estado.anuncios = estado.anuncios.filter(function (a) { return a.id !== anuncio.id; });
+          selecionado = null;
+          guardar();
+          renderizar();
+          aviso("Anúncio retirado do mapa.");
+        });
+        acoes.appendChild(retirar);
+      } else {
+        var comprar = document.createElement("button");
+        comprar.type = "button";
+        comprar.className = "btn";
+        comprar.textContent = "Comprar por " + euros(anuncio.preco);
+        comprar.disabled = estado.saldo < anuncio.preco;
+        comprar.addEventListener("click", function () { comprarAnuncio(anuncio); });
+        acoes.appendChild(comprar);
+
+        if (estado.saldo < anuncio.preco) {
+          var falta = document.createElement("span");
+          falta.className = "vazio";
+          falta.textContent = "Faltam " + euros(anuncio.preco - estado.saldo) + " na carteira.";
+          acoes.appendChild(falta);
+        }
+      }
+    }
+
+    function comprarAnuncio(anuncio) {
+      if (estado.saldo < anuncio.preco) {
+        aviso("Saldo insuficiente. Usa o botão + 25 000 € para simular mais fundos.");
+        return;
+      }
+      estado.saldo -= anuncio.preco;
+      estado.carros.push({
+        id: "G" + estado.sequencia++,
+        modelo: anuncio.modelo,
+        ano: anuncio.ano,
+        km: anuncio.km,
+        distrito: anuncio.distrito,
+        pago: anuncio.preco,
+        quando: Date.now()
+      });
+      estado.anuncios = estado.anuncios.filter(function (a) { return a.id !== anuncio.id; });
+      selecionado = null;
+      registar("saida", "Compra " + MODELOS[anuncio.modelo].nome + " em " + anuncio.distrito, -Math.abs(anuncio.preco));
+      guardar();
+      renderizar();
+      aviso("Compraste o " + MODELOS[anuncio.modelo].nome + " por " + euros(anuncio.preco) + ". Já está na garagem.", true);
+    }
+
+    function venderAnuncio(anuncio) {
+      estado.saldo += anuncio.preco;
+      estado.anuncios = estado.anuncios.filter(function (a) { return a.id !== anuncio.id; });
+      selecionado = null;
+      registar("entrada", "Venda " + MODELOS[anuncio.modelo].nome + " em " + anuncio.distrito, Math.abs(anuncio.preco));
+      guardar();
+      renderizar();
+      aviso("Vendeste o " + MODELOS[anuncio.modelo].nome + " por " + euros(anuncio.preco) + ". Saldo atualizado.", true);
+    }
+
+    /* ---------- painéis ---------- */
+
+    function desenharCarteira() {
+      document.getElementById("saldo").textContent = euros(estado.saldo);
+      document.getElementById("saldo").classList.toggle("positivo", estado.saldo > 0);
+      document.getElementById("total-garagem").textContent = String(estado.carros.length);
+      document.getElementById("total-anuncios").textContent = String(estado.anuncios.length);
+      document.getElementById("mes-sim").textContent = String(estado.mes);
+    }
+
+    function desenharGaragem() {
+      var lista = document.getElementById("garagem");
+      lista.textContent = "";
+      if (!estado.carros.length) {
+        var vazio = document.createElement("li");
+        vazio.innerHTML = "<span>Ainda não compraste nenhum CARF nesta simulação.</span>";
+        lista.appendChild(vazio);
+        return;
+      }
+      estado.carros.slice().reverse().forEach(function (c) {
+        var li = document.createElement("li");
+        li.innerHTML = "<div><b>" + MODELOS[c.modelo].nome + "</b><br><span>" + c.ano + " · " + km(c.km) + " · " + c.distrito + "</span></div><b>" + euros(c.pago) + "</b>";
+        lista.appendChild(li);
+      });
+    }
+
+    function desenharTransacoes() {
+      var lista = document.getElementById("transacoes");
+      lista.textContent = "";
+      estado.transacoes.slice(0, 12).forEach(function (t) {
+        var li = document.createElement("li");
+        li.className = t.tipo;
+        li.innerHTML = "<span>" + t.texto + "</span><b>" + (t.valor < 0 ? "−" : "+") + euros(Math.abs(t.valor)) + "</b>";
+        lista.appendChild(li);
+      });
+    }
+
+    function renderizar() {
+      desenharCarteira();
+      desenharPinos();
+      desenharLista();
+      desenharDetalhe();
+      desenharGaragem();
+      desenharTransacoes();
+    }
+
+    /* ---------- venda ---------- */
+
+    function precoSugerido(modelo, ano, kms) {
+      var base = MODELOS[modelo].preco;
+      var idade = Math.max(0, ANO_ATUAL - Number(ano));
+      var fatorIdade = Math.pow(0.86, idade);
+      var fatorKm = Math.max(0.55, 1 - Number(kms) / 450000);
+      return Math.round(base * fatorIdade * fatorKm / 100) * 100;
+    }
+
+    function sugerir() {
+      var modelo = document.getElementById("v-modelo").value;
+      var ano = document.getElementById("v-ano").value;
+      var kms = Math.max(0, Number(document.getElementById("v-km").value) || 0);
+      document.getElementById("v-preco").value = String(precoSugerido(modelo, ano, kms));
+    }
+
+    function lerAno() {
+      return Number(document.getElementById("v-ano").value);
+    }
+
+    function iniciarFormulario() {
+      var select = document.getElementById("v-distrito");
+      Object.keys(DISTRITOS).sort().forEach(function (d) {
+        var opcao = document.createElement("option");
+        opcao.value = d;
+        opcao.textContent = d;
+        select.appendChild(opcao);
+      });
+      select.value = "Lisboa";
+
+      sugerir();
+
+      document.getElementById("btn-sugerir").addEventListener("click", sugerir);
+      document.getElementById("v-modelo").addEventListener("change", sugerir);
+      document.getElementById("v-ano").addEventListener("change", sugerir);
+
+      document.getElementById("v-km").addEventListener("input", sugerir);
+
+      var form = document.getElementById("form-vender");
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var avisoVender = document.getElementById("aviso-vender");
+        var modelo = document.getElementById("v-modelo").value;
+        var ano = lerAno();
+        var kms = Number(document.getElementById("v-km").value);
+        var preco = Number(document.getElementById("v-preco").value);
+        var distrito = document.getElementById("v-distrito").value;
+
+        if (!Number.isFinite(kms) || kms < 0 || kms > 400000) {
+          avisoVender.textContent = "Indica quilómetros entre 0 e 400 000.";
+          return;
+        }
+        if (!Number.isFinite(preco) || preco < 1000) {
+          avisoVender.textContent = "O preço tem de ser pelo menos 1 000 €.";
+          return;
+        }
+
+        var novo = acrescentarAnuncio(modelo, ano, kms, preco, distrito, { dono: donoAtual(), meu: true });
+        guardar();
+        selecionado = novo.id;
+        renderizar();
+        avisoVender.textContent = "";
+        document.getElementById("mapa").scrollIntoView({ behavior: "smooth", block: "center" });
+        aviso("Anúncio publicado no mapa. Abre o pino verde para simular a venda.", true);
+      });
+    }
+
+    /* ---------- ações globais ---------- */
+
+    function iniciarAcoes() {
+      document.getElementById("btn-saldo").addEventListener("click", function () {
+        estado.saldo += 25000;
+        registar("entrada", "Reforço de carteira", 25000);
+        guardar();
+        renderizar();
+        aviso("Carteira reforçada com 25 000 €.", true);
+      });
+
+      document.getElementById("btn-mes").addEventListener("click", function () {
+        estado.mes += 1;
+        estado.anuncios.forEach(function (a) {
+          a.preco = Math.max(1000, Math.round(a.preco * 0.985 / 100) * 100);
+          a.km = a.km + 1200;
+        });
+        guardar();
+        renderizar();
+        aviso("Passou um mês: os anúncios depreciaram 1,5% e somaram 1 200 km.");
+      });
+
+      document.getElementById("btn-reiniciar").addEventListener("click", function () {
+        if (!window.confirm("Reiniciar a simulação? A carteira, a garagem e os anúncios voltam ao início.")) return;
+        estado = criarEstadoInicial();
+        selecionado = null;
+        guardar();
+        renderizar();
+        aviso("Simulação reiniciada.", true);
+      });
+
+      ["filtro-modelo", "filtro-ordem", "filtro-saldo"].forEach(function (id) {
+        document.getElementById(id).addEventListener("change", desenharLista);
+      });
+    }
+
+    function iniciar() {
+      if (!document.getElementById("mapa")) return;
+      document.querySelectorAll("[data-ano]").forEach(function (el) {
+        el.textContent = String(new Date().getFullYear());
+      });
+      desenharCidades();
+      iniciarFormulario();
+      iniciarAcoes();
+      renderizar();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", iniciar);
+    } else {
+      iniciar();
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Drive Virtual — CARF</title>
+  <meta name="description" content="Test drive virtual CARF: experimenta a condução de um ONE, ATLÂNTICO ou MINHO no teu navegador.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+      <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+        <a href="modelos.html">Modelos</a>
+        <a href="tecnologia.html">Tecnologia</a>
+        <a href="mercado.sim.html">Mercado</a>
+        <a href="aifilipe.html">AI Filipe</a>
+        <a href="configurador.html">Configurador</a>
+        <a href="test-drive-virtual.html" aria-current="page">Test Drive</a>
+        <a href="lojas.html">Lojas</a>
+        <a href="login.html">Entrar</a>
+        <a class="nav__cta" href="reservar.html">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap">
+        <p class="eyebrow">Experiência virtual</p>
+        <h1 class="h2">Test drive virtual.</h1>
+        <p class="lead lead--espaco">Escolhe um modelo CARF e faz um test drive no simulador. Usa as setas/WASD ou os botões táteis.</p>
+
+        <div class="grelha-2" style="align-items:start">
+          <div class="painel">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
+              <div class="campo" style="min-width:220px;flex:1">
+                <label for="td-modelo">Modelo</label>
+                <select id="td-modelo">
+                  <option value="one">CARF ONE — 450 kW</option>
+                  <option value="atlantico">CARF ATLÂNTICO — 400 kW</option>
+                  <option value="minho">CARF MINHO — 170 kW</option>
+                </select>
+              </div>
+              <button class="btn btn--fantasma" type="button" id="td-reiniciar">Reiniciar</button>
+            </div>
+
+            <div class="caixa-aviso" style="padding:8px">
+              <canvas id="td-canvas" width="960" height="540" style="width:100%;height:auto;display:block;border-radius:10px;background:#0b0f13" aria-label="Simulador de condução CARF" role="img"></canvas>
+            </div>
+
+            <div class="hero__acoes" style="margin-top:14px;justify-content:center">
+              <button class="btn btn--fantasma" type="button" id="td-esq">◀</button>
+              <button class="btn btn--fantasma" type="button" id="td-acel">Acelerar</button>
+              <button class="btn btn--fantasma" type="button" id="td-trav">Travão</button>
+              <button class="btn btn--fantasma" type="button" id="td-dir">▶</button>
+            </div>
+            <p class="resumo__nota" style="margin-top:10px;text-align:center">Teclado: ↑/W acelerar · ↓/S travar · ←/→ ou A/D virar.</p>
+          </div>
+
+          <div class="painel">
+            <p class="eyebrow">Painel de bordo</p>
+            <h2 class="h3" id="td-nome">CARF ONE</h2>
+            <ul class="lista-specs" style="margin-top:16px">
+              <li><span>Velocidade</span><span id="td-vel">0 km/h</span></li>
+              <li><span>Bateria</span><span id="td-bat">100%</span></li>
+              <li><span>Autonomia est.</span><span id="td-aut">640 km</span></li>
+              <li><span>Distância</span><span id="td-dist">0.0 km</span></li>
+              <li><span>Modo</span><span id="td-modo">Pronto</span></li>
+            </ul>
+            <div class="caixa-aviso" style="margin-top:18px">
+              <strong>Dica</strong>
+              <p class="resumo__nota" style="margin-top:8px">Mantém uma condução suave para gastar menos bateria. Este test drive é uma simulação visual no navegador.</p>
+            </div>
+            <div class="hero__acoes" style="margin-top:18px">
+              <a class="btn" href="reservar.html">Reservar este modelo</a>
+              <a class="btn btn--fantasma" href="lojas.html">Test drive na loja</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a> · <a href="tel:+351928037083">928 037 083</a> · CARF STAND (FLDA), Estrada dos Luizes 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var canvas = document.getElementById("td-canvas");
+      var ctx = canvas.getContext("2d");
+      var modelos = {
+        one: { nome: "CARF ONE", max: 220, accel: 0.55, trav: 0.85, autonomia: 640, cor: "#e39a4a" },
+        atlantico: { nome: "CARF ATLÂNTICO", max: 200, accel: 0.45, trav: 0.8, autonomia: 590, cor: "#7fc7d6" },
+        minho: { nome: "CARF MINHO", max: 160, accel: 0.32, trav: 0.72, autonomia: 420, cor: "#b7d67f" }
+      };
+
+      var sel = document.getElementById("td-modelo");
+      var estado = { vel: 0, x: 480, y: 390, ang: -Math.PI / 2, dist: 0, bateria: 100, estradaOffset: 0 };
+      var teclas = {};
+      var toque = { esq: false, dir: false, acel: false, trav: false };
+
+      function modelo() { return modelos[sel.value] || modelos.one; }
+
+      function reiniciar() {
+        estado.vel = 0; estado.x = 480; estado.y = 390; estado.ang = -Math.PI / 2;
+        estado.dist = 0; estado.bateria = 100; estado.estradaOffset = 0;
+        atualizarUI();
+      }
+
+      function atualizarUI() {
+        var m = modelo();
+        document.getElementById("td-nome").textContent = m.nome;
+        document.getElementById("td-vel").textContent = Math.round(estado.vel) + " km/h";
+        document.getElementById("td-bat").textContent = Math.max(0, estado.bateria).toFixed(1) + "%";
+        document.getElementById("td-aut").textContent = Math.max(0, Math.round(m.autonomia * estado.bateria / 100)) + " km";
+        document.getElementById("td-dist").textContent = estado.dist.toFixed(2) + " km";
+        var modo = "Pronto";
+        if (estado.vel > 1 && estado.vel < 60) modo = "Eco";
+        if (estado.vel >= 60 && estado.vel < 130) modo = "Conforto";
+        if (estado.vel >= 130) modo = "Sport";
+        if (estado.bateria <= 0) modo = "Bateria vazia";
+        document.getElementById("td-modo").textContent = modo;
+      }
+
+      function desenhar() {
+        var w = canvas.width, h = canvas.height;
+        var m = modelo();
+        ctx.clearRect(0, 0, w, h);
+
+        // céu/chão
+        var g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#10161d"); g.addColorStop(0.55, "#0d1116"); g.addColorStop(1, "#12161a");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+        // estrada
+        ctx.fillStyle = "#1a1f24";
+        ctx.fillRect(180, 0, 600, h);
+        ctx.strokeStyle = "#3a444d";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(180, -10, 600, h + 20);
+
+        // linhas laterais
+        ctx.strokeStyle = "#e39a4a";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(195, 0); ctx.lineTo(195, h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(765, 0); ctx.lineTo(765, h); ctx.stroke();
+
+        // traços centrais
+        ctx.strokeStyle = "#d8dde2";
+        ctx.lineWidth = 5;
+        ctx.setLineDash([28, 24]);
+        ctx.lineDashOffset = -estado.estradaOffset;
+        ctx.beginPath(); ctx.moveTo(480, 0); ctx.lineTo(480, h); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // paisagem simples
+        for (var i = 0; i < 7; i++) {
+          var yy = ((i * 120) + estado.estradaOffset * 0.4) % (h + 120) - 60;
+          ctx.fillStyle = "rgba(120,150,120,0.12)";
+          ctx.fillRect(40, yy, 90, 40);
+          ctx.fillRect(w - 130, yy + 30, 90, 40);
+        }
+
+        // carro
+        ctx.save();
+        ctx.translate(estado.x, estado.y);
+        ctx.rotate(estado.ang + Math.PI / 2);
+        ctx.fillStyle = "rgba(0,0,0,0.35)";
+        ctx.fillRect(-28, -52, 56, 104);
+        ctx.fillStyle = m.cor;
+        roundRect(ctx, -24, -50, 48, 100, 10); ctx.fill();
+        ctx.fillStyle = "#11161b";
+        roundRect(ctx, -17, -28, 34, 26, 6); ctx.fill();
+        roundRect(ctx, -17, 10, 34, 18, 5); ctx.fill();
+        ctx.fillStyle = "#f4f2ee";
+        ctx.fillRect(-18, -48, 10, 4);
+        ctx.fillRect(8, -48, 10, 4);
+        ctx.fillStyle = "#d85b5b";
+        ctx.fillRect(-18, 44, 10, 4);
+        ctx.fillRect(8, 44, 10, 4);
+        ctx.restore();
+
+        // HUD
+        ctx.fillStyle = "rgba(0,0,0,0.35)";
+        roundRect(ctx, 20, 20, 220, 84, 12); ctx.fill();
+        ctx.fillStyle = "#f4f2ee";
+        ctx.font = "bold 28px Arial";
+        ctx.fillText(Math.round(estado.vel) + " km/h", 36, 54);
+        ctx.fillStyle = "#aeb7bf";
+        ctx.font = "14px Arial";
+        ctx.fillText(m.nome, 36, 76);
+        ctx.fillText("Bateria " + Math.max(0, estado.bateria).toFixed(1) + "%", 36, 94);
+      }
+
+      function roundRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+
+      var ultimo = 0;
+      function loop(ts) {
+        var dt = Math.min(0.05, (ts - ultimo) / 1000 || 0.016);
+        ultimo = ts;
+        var m = modelo();
+        var acel = teclas["ArrowUp"] || teclas["KeyW"] || toque.acel;
+        var trava = teclas["ArrowDown"] || teclas["KeyS"] || toque.trav;
+        var esq = teclas["ArrowLeft"] || teclas["KeyA"] || toque.esq;
+        var dir = teclas["ArrowRight"] || teclas["KeyD"] || toque.dir;
+
+        if (estado.bateria <= 0) acel = false;
+        if (acel) estado.vel = Math.min(m.max, estado.vel + m.accel * 60 * dt);
+        if (trava) estado.vel = Math.max(0, estado.vel - m.trav * 70 * dt);
+        if (!acel && !trava) estado.vel = Math.max(0, estado.vel - 0.12 * 60 * dt);
+
+        var fatorViragem = Math.min(1, estado.vel / 80);
+        if (esq) estado.ang -= 1.8 * dt * fatorViragem;
+        if (dir) estado.ang += 1.8 * dt * fatorViragem;
+
+        estado.x += Math.cos(estado.ang) * estado.vel * dt * 0.8;
+        estado.y += Math.sin(estado.ang) * estado.vel * dt * 0.8;
+        estado.x = Math.max(220, Math.min(740, estado.x));
+        estado.y = Math.max(70, Math.min(470, estado.y));
+
+        var distKm = (estado.vel * dt) / 3600;
+        estado.dist += distKm;
+        if (estado.vel > 0) {
+          var consumo = (distKm / Math.max(1, m.autonomia)) * 100 * (0.75 + (estado.vel / m.max) * 0.7);
+          estado.bateria = Math.max(0, estado.bateria - consumo);
+        }
+        estado.estradaOffset = (estado.estradaOffset + estado.vel * dt * 2.2) % 52;
+
+        desenhar();
+        atualizarUI();
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener("keydown", function (e) {
+        if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyW","KeyA","KeyS","KeyD"].indexOf(e.code) >= 0) {
+          teclas[e.code] = true;
+          e.preventDefault();
+        }
+      });
+      window.addEventListener("keyup", function (e) { teclas[e.code] = false; });
+
+      function ligarBotao(id, prop) {
+        var b = document.getElementById(id);
+        var on = function (e) { e.preventDefault(); toque[prop] = true; };
+        var off = function (e) { e.preventDefault(); toque[prop] = false; };
+        b.addEventListener("mousedown", on); b.addEventListener("mouseup", off); b.addEventListener("mouseleave", off);
+        b.addEventListener("touchstart", on, { passive: false }); b.addEventListener("touchend", off, { passive: false }); b.addEventListener("touchcancel", off);
+      }
+      ligarBotao("td-esq", "esq"); ligarBotao("td-dir", "dir"); ligarBotao("td-acel", "acel"); ligarBotao("td-trav", "trav");
+
+      sel.addEventListener("change", reiniciar);
+      document.getElementById("td-reiniciar").addEventListener("click", reiniciar);
+
+      var q = new URLSearchParams(window.location.search).get("modelo");
+      if (q && modelos[q]) sel.value = q;
+      reiniciar();
+      requestAnimationFrame(loop);
+    });
+  </script>
+</body>
+</html>

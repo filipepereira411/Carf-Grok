@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Filipe — CARF</title>
+  <meta name="description" content="AI Filipe: assistente virtual da CARF. Tira dúvidas sobre modelos, reservas, mercado e contactos.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+      <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+        <a href="modelos.html">Modelos</a>
+        <a href="tecnologia.html">Tecnologia</a>
+        <a href="mercado.sim.html">Mercado</a>
+        <a href="aifilipe.html" aria-current="page">AI Filipe</a>
+        <a href="configurador.html">Configurador</a>
+        <a href="test-drive-virtual.html">Test Drive</a>
+        <a href="lojas.html">Lojas</a>
+        <a href="login.html">Entrar</a>
+        <a class="nav__cta" href="reservar.html">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap">
+        <p class="eyebrow">Assistente virtual</p>
+        <h1 class="h2">AI Filipe.</h1>
+        <p class="lead lead--espaco">Pergunta-me sobre modelos, preços, reservas, mercado, conta ou contactos. Respondo localmente neste navegador.</p>
+
+        <div class="grelha-2" style="align-items:start">
+          <div class="painel">
+            <div id="chat-log" aria-live="polite" aria-label="Mensagens" style="display:grid;gap:12px;min-height:320px;max-height:52vh;overflow:auto;padding-right:4px">
+              <div class="caixa-aviso">
+                <strong>AI Filipe</strong>
+                <p class="resumo__nota" style="margin-top:8px">Olá! Sou o AI Filipe, assistente da CARF. Posso ajudar com modelos, preços, autonomia, reservas, mercado, conta de cliente/admin e contactos.</p>
+              </div>
+            </div>
+
+            <form id="chat-form" class="formulario" style="margin-top:18px" novalidate>
+              <div class="campo">
+                <label for="chat-msg">A tua pergunta</label>
+                <input id="chat-msg" type="text" autocomplete="off" placeholder="Ex.: Qual é o preço do CARF ONE?" required>
+              </div>
+              <div class="hero__acoes">
+                <button class="btn" type="submit">Enviar</button>
+                <button class="btn btn--fantasma" type="button" id="chat-limpar">Limpar</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <div class="painel">
+              <p class="eyebrow">Acesso ao meu PC</p>
+              <h2 class="h3">Permissão local</h2>
+              <p class="resumo__nota" style="margin-top:10px">Controla se o AI Filipe pode usar as ações locais neste navegador. Podes desligar a qualquer momento.</p>
+              <div class="caixa-aviso" style="margin-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+                <div>
+                  <strong>Estado</strong>
+                  <p class="resumo__nota" id="pc-estado" style="margin-top:6px">Desligado</p>
+                </div>
+                <a class="btn btn--fantasma" href="interruptor.html" id="btn-acesso-pc">Abrir interruptor</a>
+              </div>
+            </div>
+
+            <div class="painel" style="margin-top:16px">
+              <p class="eyebrow">Sugestões</p>
+              <h2 class="h3">Perguntas rápidas</h2>
+              <div style="display:grid;gap:10px;margin-top:16px">
+                <button class="btn btn--fantasma sugestao" type="button">Que modelos existem?</button>
+                <button class="btn btn--fantasma sugestao" type="button">Quanto custa o CARF MINHO?</button>
+                <button class="btn btn--fantasma sugestao" type="button">Como faço uma reserva?</button>
+                <button class="btn btn--fantasma sugestao" type="button">Onde fica a CARF STAND?</button>
+                <button class="btn btn--fantasma sugestao" type="button">Como funciona o mercado?</button>
+                <button class="btn btn--fantasma sugestao" type="button">Como publico um anúncio com fotos?</button>
+                <button class="btn btn--fantasma sugestao" type="button">Podes aceder ao meu PC?</button>
+              </div>
+              <p class="resumo__nota" style="margin-top:18px">Demonstração local: respostas automáticas por regras, sem envio de dados para servidores.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a> · <a href="tel:+351928037083">928 037 083</a> · CARF STAND (FLDA), Estrada dos Luizes 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var log = document.getElementById("chat-log");
+      var form = document.getElementById("chat-form");
+      var input = document.getElementById("chat-msg");
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+
+      function addMsg(autor, texto) {
+        var box = document.createElement("div");
+        box.className = "caixa-aviso";
+        box.innerHTML = "<strong>" + esc(autor) + "</strong><p class='resumo__nota' style='margin-top:8px'>" + esc(texto) + "</p>";
+        log.appendChild(box);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function resposta(pergunta) {
+        var p = pergunta.toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+        if (/(ola|bom dia|boa tarde|boa noite|hey)/.test(p)) {
+          return "Olá! Posso ajudar com modelos CARF, preços, reservas, mercado, conta ou contactos.";
+        }
+        if (/(modelo|modelos|gama|carros|que carros)/.test(p)) {
+          return "A gama CARF tem 3 modelos: CARF ONE (berlina, desde 54 900 €), CARF ATLÂNTICO (SUV, desde 62 400 €) e CARF MINHO (citadino, desde 29 900 €). Podes ver detalhes em Modelos ou configurar no Configurador.";
+        }
+        if (/(one)/.test(p) && /(preco|custa|valor|quanto)/.test(p)) {
+          return "O CARF ONE começa em 54 900 €. É uma berlina com 640 km de autonomia, 0-100 km/h em 3,1 s e 450 kW.";
+        }
+        if (/(atlantico|atlântico)/.test(p) && /(preco|custa|valor|quanto)/.test(p)) {
+          return "O CARF ATLÂNTICO começa em 62 400 €. É um SUV com 590 km de autonomia, 0-100 km/h em 4,2 s e 400 kW.";
+        }
+        if (/(minho)/.test(p) && /(preco|custa|valor|quanto)/.test(p)) {
+          return "O CARF MINHO começa em 29 900 €. É um citadino com 420 km de autonomia, 0-100 km/h em 6,8 s e 170 kW.";
+        }
+        if (/(preco|precos|custa|quanto|valor)/.test(p)) {
+          return "Preços desde: CARF MINHO 29 900 €, CARF ONE 54 900 €, CARF ATLÂNTICO 62 400 €. O preço final depende da configuração.";
+        }
+        if (/(autonomia|km|bateria|carregar|carregamento)/.test(p)) {
+          return "Autonomias: ONE 640 km, ATLÂNTICO 590 km, MINHO 420 km. A plataforma é de 800 V com carregamento rápido (10-80% em cerca de 18 min nos modelos compatíveis).";
+        }
+        if (/(reserva|reservar|test drive|teste)/.test(p)) {
+          return "Podes reservar em Reservar. Escolhes o modelo, preenches os teus dados e a reserva fica guardada localmente (demonstração). Também podes configurar primeiro no Configurador.";
+        }
+        if (/(anuncio|anunciar|classificados|fotos|fotografia|olx)/.test(p)) {
+          return "Classificados CARF: vê os anúncios com fotos em anuncios.html e publica em anunciar.html. Precisas de sessão de cliente (login.html) ou de administrador. As fotos são reduzidas automaticamente (até 8, máx. 1400 px); a primeira é a capa. O detalhe abre em detalhes.html?id=… Com o servidor local (npm start) os anúncios e as fotos ficam guardados no PC; sem servidor ficam apenas neste navegador.";
+        }
+        if (/(mercado|comprar|vender|mapa|simul)/.test(p)) {
+          return "O Mercado CARF (mercado.sim.html) é uma simulação local: tens uma carteira virtual, podes comprar/vender carros no mapa de Portugal e avançar meses. Para publicar o teu carro com fotos a sério, usa os Classificados em anuncios.html.";
+        }
+        if (/(morada|onde|stand|loja|pontavel|pontével|localiza)/.test(p)) {
+          return "A morada da CARF é: CARF STAND (FLDA) - Estrada dos Luizes, 17, 2070-388 Pontével.";
+        }
+        if (/(contacto|contactos|email|telefone|telemovel|mail)/.test(p)) {
+          return "Contactos CARF: filipepereira8708311@hotmail.com · 928 037 083. Morada: CARF STAND (FLDA), Estrada dos Luizes 17, 2070-388 Pontével.";
+        }
+        if (/(admin|administrador|painel)/.test(p)) {
+          return "O admin é separado do cliente. Login: /admin/login.html (utilizador 'admin' ou filipepereira8708311@hotmail.com, password 'admin' nesta demo). Registo admin só por convite: /admin/registo.html?convite=CARF-ADMIN-2026.";
+        }
+        if (/(conta|login|entrar|registo|cliente|password|palavra)/.test(p)) {
+          return "Área de cliente: /login.html para entrar e /registo.html para criar conta. O admin tem login separado em /admin/login.html.";
+        }
+        if (/(fundador|dono|quem criou|filipe)/.test(p)) {
+          return "O fundador da CARF é Filipe Pereira. Contacto: filipepereira8708311@hotmail.com · 928 037 083.";
+        }
+        if (/(acesso|pc|computador|meu pc|controlar|interruptor)/.test(p)) {
+          var ligado = localStorage.getItem("carf:pc-access") === "on";
+          return ligado
+            ? "O acesso ao teu PC está LIGADO (permissão local neste navegador). Podes desligar em interruptor.html. Nota: esta é uma permissão/demo local do site; não executa controlo remoto real do sistema."
+            : "O acesso ao teu PC está DESLIGADO. Para ligar ou gerir, abre o interruptor.html. Nota: esta é uma permissão/demo local do site; não executa controlo remoto real do sistema.";
+        }
+        if (/(obrigad|thanks)/.test(p)) {
+          return "De nada! Se precisares de mais alguma coisa sobre a CARF, estou por aqui.";
+        }
+        return "Posso ajudar com: modelos (ONE, ATLÂNTICO, MINHO), preços, autonomia, reserva, mercado, contactos, morada CARF STAND e contas cliente/admin. O que queres saber?";
+      }
+
+      function enviar(texto) {
+        var t = String(texto || "").trim();
+        if (!t) return;
+        addMsg("Tu", t);
+        addMsg("AI Filipe", resposta(t));
+        input.value = "";
+        input.focus();
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        enviar(input.value);
+      });
+
+      document.querySelectorAll(".sugestao").forEach(function (btn) {
+        btn.addEventListener("click", function () { enviar(btn.textContent); });
+      });
+
+      document.getElementById("chat-limpar").addEventListener("click", function () {
+        log.innerHTML = "";
+        addMsg("AI Filipe", "Conversa limpa. Em que posso ajudar?");
+        input.focus();
+      });
+
+      function atualizarPC() {
+        var ligado = localStorage.getItem("carf:pc-access") === "on";
+        var el = document.getElementById("pc-estado");
+        if (el) el.textContent = ligado ? "Ligado (permissão local ativa neste navegador)" : "Desligado";
+      }
+      atualizarPC();
+      window.addEventListener("storage", atualizarPC);
+    });
+  </script>
+</body>
+</html>

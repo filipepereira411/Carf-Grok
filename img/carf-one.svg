@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-label="CARF ONE — berlina elétrica, vista lateral">
+  <defs>
+    <linearGradient id="carro-corpo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#555b63"/>
+      <stop offset="0.18" stop-color="#393f46"/>
+      <stop offset="0.52" stop-color="#20252a"/>
+      <stop offset="0.82" stop-color="#12161a"/>
+      <stop offset="1" stop-color="#0a0d10"/>
+    </linearGradient>
+    <linearGradient id="carro-vidro" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#2b3c4a"/>
+      <stop offset="0.55" stop-color="#121b22"/>
+      <stop offset="1" stop-color="#070a0c"/>
+    </linearGradient>
+    <radialGradient id="carro-sombra" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="carro-luz" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e39a4a" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#f0c08a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#e39a4a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="600" cy="392" rx="470" ry="30" fill="url(#carro-sombra)"/>
+
+  <path d="M96 330 C70 326 58 306 64 282 C68 262 84 252 112 246 L300 232 C330 230 350 222 372 204
+           C412 180 448 152 500 140 L700 134 C728 133 750 138 770 148 C830 182 890 204 960 220
+           L1060 232 C1090 236 1106 250 1110 270 C1114 288 1112 308 1104 320 C1094 332 1070 336 1036 336
+           L96 336 Z"
+        fill="url(#carro-corpo)"/>
+
+  <path d="M104 330 L1090 330 L1090 352 L104 352 Z" fill="#05070a" opacity="0.9"/>
+
+  <path d="M392 208 C428 178 462 152 506 144 L690 140 C716 141 736 146 754 158 L848 210 Z"
+        fill="url(#carro-vidro)"/>
+
+  <path d="M596 141 L605 141 L605 209 L596 209 Z" fill="#14181d" opacity="0.95"/>
+
+  <path d="M70 274 C150 262 260 256 372 252" stroke="url(#carro-luz)" stroke-width="2.5" fill="none" opacity="0.55"/>
+
+  <path d="M1044 238 L1100 244" stroke="#f2c48f" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <path d="M66 268 L78 276" stroke="#f2c48f" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+
+  <g>
+    <circle cx="300" cy="330" r="60" fill="#0a0c0f"/>
+    <circle cx="300" cy="330" r="60" fill="none" stroke="#242a30" stroke-width="2"/>
+    <circle cx="300" cy="330" r="38" fill="#161a1f"/>
+    <circle cx="300" cy="330" r="38" fill="none" stroke="#3a424a" stroke-width="1.5"/>
+    <g stroke="#454e57" stroke-width="5" stroke-linecap="round">
+      <path d="M300 302 L300 318"/>
+      <path d="M324 316 L312 326"/>
+      <path d="M324 344 L312 334"/>
+      <path d="M276 344 L288 334"/>
+      <path d="M276 316 L288 326"/>
+    </g>
+    <circle cx="300" cy="330" r="9" fill="#5b646d"/>
+    <circle cx="300" cy="330" r="4" fill="#0a0c0f"/>
+  </g>
+
+  <g>
+    <circle cx="900" cy="330" r="60" fill="#0a0c0f"/>
+    <circle cx="900" cy="330" r="60" fill="none" stroke="#242a30" stroke-width="2"/>
+    <circle cx="900" cy="330" r="38" fill="#161a1f"/>
+    <circle cx="900" cy="330" r="38" fill="none" stroke="#3a424a" stroke-width="1.5"/>
+    <g stroke="#454e57" stroke-width="5" stroke-linecap="round">
+      <path d="M900 302 L900 318"/>
+      <path d="M924 316 L912 326"/>
+      <path d="M924 344 L912 334"/>
+      <path d="M876 344 L888 334"/>
+      <path d="M876 316 L888 326"/>
+    </g>
+    <circle cx="900" cy="330" r="9" fill="#5b646d"/>
+    <circle cx="900" cy="330" r="4" fill="#0a0c0f"/>
+  </g>
+
+  <path d="M380 318 C520 322 700 322 830 318" stroke="#3c444c" stroke-width="1.2" fill="none" opacity="0.6"/>
+</svg>

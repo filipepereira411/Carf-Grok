@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A minha conta — CARF</title>
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/anuncios.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/totp.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/vendor/qrcode.js" defer></script>
+  <script src="js/seguranca.js" defer></script>
+  <script src="js/fotos.js" defer></script>
+  <script src="js/anuncios.js" defer></script>
+  <script src="js/dados.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+      <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+        <a href="modelos.html">Modelos</a>
+        <a href="mercado.sim.html">Mercado</a>
+        <a href="anuncios.html">Anúncios</a>
+        <a href="aifilipe.html">AI Filipe</a>
+        <a href="configurador.html">Configurador</a>
+        <a href="test-drive-virtual.html">Test Drive</a>
+        <a href="lojas.html">Lojas</a>
+        <a href="conta.html" aria-current="page">A minha conta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap">
+        <p class="eyebrow">Área de cliente</p>
+        <h1 class="h2">Olá, <span id="nome-cliente">cliente</span>.</h1>
+        <p class="lead lead--espaco">Aqui vês a tua sessão e os dados guardados neste navegador.</p>
+
+        <div class="grelha-modelos" style="margin-top:30px">
+          <article class="cartao-modelo">
+            <p class="cartao-modelo__etiqueta">Conta</p>
+            <h3>Os teus dados</h3>
+            <ul class="lista-specs" style="margin-top:16px">
+              <li><span>Nome</span><span id="c-nome"></span></li>
+              <li><span>Email</span><span id="c-email"></span></li>
+              <li><span>Perfil</span><span>Cliente</span></li>
+            </ul>
+            <div class="cartao-modelo__rodape">
+              <button class="btn btn--fantasma" type="button" id="btn-sair">Terminar sessão</button>
+            </div>
+          </article>
+
+          <article class="cartao-modelo">
+            <p class="cartao-modelo__etiqueta">Configuração</p>
+            <h3>Último CARF guardado</h3>
+            <p class="cartao-modelo__desc" id="cfg-resumo">Sem configuração guardada.</p>
+            <div class="cartao-modelo__rodape">
+              <a class="btn btn--fantasma" href="configurador.html">Abrir configurador</a>
+            </div>
+          </article>
+
+          <article class="cartao-modelo">
+            <p class="cartao-modelo__etiqueta">Reservas</p>
+            <h3>As tuas reservas</h3>
+            <div id="reservas" class="cartao-modelo__desc" style="margin-top:12px">Sem reservas neste navegador.</div>
+          </article>
+          <article class="cartao-modelo" data-seguranca>
+            <p class="cartao-modelo__etiqueta">Segurança</p>
+            <h3>Verificação em dois passos</h3>
+            <div class="cartao-modelo__desc" data-seguranca-corpo style="margin-top:12px">A carregar…</div>
+          </article>
+
+          <article class="cartao-modelo">
+            <p class="cartao-modelo__etiqueta">Classificados</p>
+            <h3>Os meus anúncios</h3>
+            <div id="meus-anuncios" class="cartao-modelo__desc" style="margin-top:12px">Sem anúncios publicados.</div>
+            <div class="cartao-modelo__rodape">
+              <a class="btn btn--fantasma" href="anunciar.html">Publicar anúncio com fotos</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a> · <a href="tel:+351928037083">928 037 083</a> · CARF STAND (FLDA), Estrada dos Luizes 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var conta = window.CARFAuth && window.CARFAuth.exigir("cliente", "login.html");
+      if (!conta) return;
+      document.getElementById("nome-cliente").textContent = conta.nome.split(/\s+/)[0];
+      document.getElementById("c-nome").textContent = conta.nome;
+      document.getElementById("c-email").textContent = conta.email;
+      document.getElementById("btn-sair").addEventListener("click", function () {
+        window.CARFAuth.sair();
+        window.location.href = "login.html";
+      });
+
+      try {
+        var cfg = JSON.parse(localStorage.getItem("carf:config") || "null");
+        if (cfg && cfg.modelo) {
+          document.getElementById("cfg-resumo").textContent =
+            (cfg.modelo || "").toUpperCase() + " · " + (cfg.cor || "") + " · " + (cfg.jantes || "") + " · " + (cfg.interior || "") + " · " + (cfg.pack || "");
+        }
+      } catch (e) {}
+
+      try {
+        var reservas = JSON.parse(localStorage.getItem("carf:reservas") || "[]");
+        var minhas = (Array.isArray(reservas) ? reservas : []).filter(function (r) {
+          return String(r.email || "").toLowerCase() === conta.email.toLowerCase();
+        });
+        var alvo = document.getElementById("reservas");
+        if (minhas.length) {
+          alvo.innerHTML = "<ul class='lista-specs' style='margin:0'>" + minhas.map(function (r) {
+            return "<li><span>" + (r.modelo || "CARF") + "</span><span>" + (r.estado || "pendente") + "</span></li>";
+          }).join("") + "</ul>";
+        }
+      } catch (e) {}
+
+      window.CARFDados.doAutor(conta.email).then(function (meusAnuncios) {
+        var alvoAnuncios = document.getElementById("meus-anuncios");
+        if (!alvoAnuncios) return;
+        if (!meusAnuncios.length) {
+          alvoAnuncios.textContent = "Sem anúncios publicados. Publica o teu CARF com fotos.";
+          return;
+        }
+        alvoAnuncios.innerHTML = "<ul class='lista-specs' style='margin:0'>" + meusAnuncios.map(function (a) {
+          return "<li><span><a href='detalhes.html?id=" + encodeURIComponent(a.id) + "'>" + escapar(a.titulo) + "</a></span>" +
+            "<span>" + window.CARFAnuncios.euro(a.preco) + "</span></li>";
+        }).join("") + "</ul>";
+      }).catch(function () {
+        var alvoAnuncios = document.getElementById("meus-anuncios");
+        if (alvoAnuncios) alvoAnuncios.textContent = "Não foi possível carregar os teus anúncios.";
+      });
+
+      function escapar(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+    });
+  </script>
+</body>
+</html>

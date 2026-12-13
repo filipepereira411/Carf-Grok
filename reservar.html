@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar — CARF</title>
+  <meta name="description" content="Reserva o teu CARF em dois minutos. Sem pagamento antecipado, com confirmação por email.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/reservar.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+      <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+        <a href="modelos.html">Modelos</a>
+        <a href="tecnologia.html">Tecnologia</a>
+        <a href="mercado.sim.html">Mercado</a>
+        <a href="aifilipe.html">AI Filipe</a>
+        <a href="configurador.html">Configurador</a>
+        <a href="test-drive-virtual.html">Test Drive</a>
+        <a href="lojas.html">Lojas</a>
+        <a href="login.html">Entrar</a>
+        <a class="nav__cta" href="reservar.html" aria-current="page">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap">
+        <p class="eyebrow">Reserva</p>
+        <h1 class="h2">Reserva o teu lugar na lista.</h1>
+        <p class="lead lead--espaco">As primeiras entregas estão previstas para o segundo semestre de 2027. A reserva é gratuita e podes cancelá-la a qualquer momento.</p>
+
+        <div class="config">
+          <form class="formulario" id="form-reserva" novalidate>
+            <div class="duplo">
+              <div class="campo">
+                <label for="nome">Nome completo</label>
+                <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Ana Ferreira" required>
+                <p class="campo__erro" data-erro="nome"></p>
+              </div>
+              <div class="campo">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="ana@exemplo.pt" required>
+                <p class="campo__erro" data-erro="email"></p>
+              </div>
+            </div>
+
+            <div class="duplo">
+              <div class="campo">
+                <label for="telefone">Telemóvel</label>
+                <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="912 345 678" required>
+                <p class="campo__erro" data-erro="telefone"></p>
+              </div>
+              <div class="campo">
+                <label for="distrito">Distrito</label>
+                <select id="distrito" name="distrito" required>
+                  <option value="">Escolher…</option>
+                  <option>Aveiro</option>
+                  <option>Beja</option>
+                  <option>Braga</option>
+                  <option>Bragança</option>
+                  <option>Castelo Branco</option>
+                  <option>Coimbra</option>
+                  <option>Évora</option>
+                  <option>Faro</option>
+                  <option>Guarda</option>
+                  <option>Leiria</option>
+                  <option>Lisboa</option>
+                  <option>Portalegre</option>
+                  <option>Porto</option>
+                  <option>Santarém</option>
+                  <option>Setúbal</option>
+                  <option>Viana do Castelo</option>
+                  <option>Vila Real</option>
+                  <option>Viseu</option>
+                  <option>Açores</option>
+                  <option>Madeira</option>
+                </select>
+                <p class="campo__erro" data-erro="distrito"></p>
+              </div>
+            </div>
+
+            <div class="duplo">
+              <div class="campo">
+                <label for="modelo">Modelo</label>
+                <select id="modelo" name="modelo" required>
+                  <option value="one">CARF ONE — 54 900 €</option>
+                  <option value="atlantico">CARF ATLÂNTICO — 62 400 €</option>
+                  <option value="minho">CARF MINHO — 29 900 €</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="entrega">Entrega pretendida</label>
+                <input id="entrega" name="entrega" type="month" min="2027-01" max="2028-12" value="2027-09">
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="observacoes">Observações (opcional)</label>
+              <textarea id="observacoes" name="observacoes" placeholder="Retoma, financiamento, cor preferida…"></textarea>
+            </div>
+
+            <div class="caixa-aviso" id="resumo-config" hidden></div>
+
+            <label class="caixa-aviso caixa-aviso--termos">
+              <input type="checkbox" id="termos" name="termos" required>
+              <span>Confirmo que os dados são meus e aceito ser contactado pela CARF sobre esta reserva. Projeto de demonstração: nada é enviado para nenhum servidor.</span>
+            </label>
+            <p class="campo__erro" data-erro="termos"></p>
+
+            <button class="btn" type="submit">Confirmar reserva</button>
+
+            <div class="sucesso" id="sucesso" hidden aria-live="polite">
+              <h3>Reserva registada.</h3>
+              <p id="sucesso-texto"></p>
+              <p class="resumo__nota">Guardámos os dados apenas neste navegador (localStorage).</p>
+            </div>
+          </form>
+
+          <aside class="config__palco">
+            <img src="img/carf-one.svg" width="1200" height="430" alt="CARF ONE" id="carro-reserva">
+            <div class="config__modelo-nome">
+              <strong id="reserva-modelo">CARF ONE</strong>
+              <span id="reserva-preco">desde 54 900 €</span>
+            </div>
+            <ul class="topicos topicos--espaco">
+              <li><div><b>Reserva gratuita</b><span>Sem pagamento antecipado nem cartão.</span></div></li>
+              <li><div><b>Prioridade na entrega</b><span>As reservas confirmam a ordem de produção.</span></div></li>
+              <li><div><b>Cancelamento livre</b><span>Basta responder ao email de confirmação.</span></div></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a> · <a href="tel:+351928037083">928 037 083</a> · CARF STAND (FLDA), Estrada dos Luizes 17, 2070-388 Pontével</span>
+        <span>Marca fictícia criada como projeto de demonstração.</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

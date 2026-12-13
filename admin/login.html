@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Entrar — CARF</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/site.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="wrap header__inner">
+      <a class="marca" href="../index.html" aria-label="CARF — página inicial">
+        <svg class="marca__simbolo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M44 20a17 17 0 1 0 0 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+          <path d="M40 32h10" stroke="#f4f2ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>CARF</span>
+      </a>
+      <nav class="nav aberto" aria-label="Navegação admin">
+        <a href="../index.html">Site</a>
+        <a class="nav__cta" href="../login.html">Área de cliente</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="seccao">
+      <div class="wrap auth-wrap">
+        <p class="eyebrow">Administração</p>
+        <h1 class="h2">Login de administrador.</h1>
+        <p class="lead lead--espaco">Acesso reservado. As contas de admin são separadas das contas de cliente.</p>
+
+        <div class="auth-grelha">
+          <form class="formulario painel" id="form-login-admin" novalidate>
+            <div class="campo">
+              <label for="email">Email ou utilizador</label>
+              <input id="email" name="email" type="text" autocomplete="username" required placeholder="admin" inputmode="email">
+              <p class="campo__ajuda">Conta principal de demonstração: <strong>admin</strong> / <strong>admin</strong>.</p>
+            </div>
+            <div class="campo">
+              <label for="password">Palavra-passe</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <p class="avisos" id="erro" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit">Entrar no painel</button>
+          </form>
+
+          <div class="painel">
+            <p class="eyebrow">Acesso principal</p>
+            <h2 class="h3">Conta de demonstração</h2>
+            <p class="lead lead--espaco">Email central: <code>filipepereira8708311@hotmail.com</code>. Entra com o utilizador <code>admin</code> (ou esse email) e a palavra-passe <code>admin</code>. Numa aplicação real, esta conta seria criada e protegida no servidor.</p>
+            <p class="resumo__nota">Exemplo de link: <code>admin/registo.html?convite=CARF-ADMIN-2026</code></p>
+            <div class="hero__acoes">
+              <a class="btn btn--fantasma" href="registo.html">Tenho um convite</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__base">
+        <span>© <span data-ano>2026</span> CARF Automóveis, S.A. · Fundador: Filipe Pereira</span>
+        <span>CARF STAND (FLDA) · Estrada dos Luizes, 17, 2070-388 Pontével</span>
+        <a class="voltar-topo" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.getElementById("form-login-admin");
+      var erro = document.getElementById("erro");
+      if (window.CARFAuth && window.CARFAuth.atual() && window.CARFAuth.atual().papel === "admin") {
+        window.location.replace("index.html");
+        return;
+      }
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        erro.textContent = "";
+        try {
+          var resultado = await window.CARFAuth.entrar({
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value,
+            papel: "admin"
+          });
+          if (resultado && resultado.mfa) {
+            window.location.href = "../verificar2fa.html?papel=admin";
+            return;
+          }
+          window.location.href = "index.html";
+        } catch (err) {
+          erro.textContent = err.message || "Não foi possível entrar.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
