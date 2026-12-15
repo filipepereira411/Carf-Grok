@@ -87,6 +87,12 @@ execFileSync(csc, [
   '/r:System.IO.Compression.FileSystem.dll',
   '/r:System.Windows.Forms.dll',
   '/r:System.Drawing.dll',
+  '/r:' + join(aqui, 'lib', 'Microsoft.Web.WebView2.Core.dll'),
+  '/r:' + join(aqui, 'lib', 'Microsoft.Web.WebView2.WinForms.dll'),
+  '/resource:' + join(aqui, 'lib', 'Microsoft.Web.WebView2.Core.dll') + ',Carf.WebView2.Core.dll',
+  '/resource:' + join(aqui, 'lib', 'Microsoft.Web.WebView2.WinForms.dll') + ',Carf.WebView2.WinForms.dll',
+  '/resource:' + join(aqui, 'lib', 'WebView2Loader-x64.dll') + ',Carf.WebView2Loader.x64.dll',
+  '/resource:' + join(aqui, 'lib', 'WebView2Loader-x86.dll') + ',Carf.WebView2Loader.x86.dll',
   join(aqui, 'Carf.cs'),
   join(build, 'AssemblyInfo.cs')
 ], { stdio: 'inherit' });

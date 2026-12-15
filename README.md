@@ -75,7 +75,7 @@ releases do GitHub, por isso os links são estáveis:
 
 | Aplicação | Link | Como funciona |
 | --- | --- | --- |
-| Windows `.exe` | `releases/latest/download/carf.exe` | Aplicação **nativa** em C#/.NET Framework (~150 KB, sem Node e sem dependências). O site vai embutido num zip; serve-o em `http://127.0.0.1:3873` e abre-o numa janela nativa da própria app (sem navegador). Sai quando a janela fecha. |
+| Windows `.exe` | `releases/latest/download/carf.exe` | Aplicação **nativa** em C#/.NET Framework (~1,2 MB, sem Node, ficheiro único). O site vai embutido num zip; serve-o em `http://127.0.0.1:3873` e abre-o numa janela nativa com o motor **Chromium (WebView2, o mesmo do Edge)** — renderiza o site tal como no browser, incluindo `crypto.subtle` para login/2FA. Sai quando a janela fecha. |
 | Android `.apk` | `releases/latest/download/CARF.apk` | WebView nativa que serve o site a partir de `assets/site` em `https://carf.local/`. Funciona offline, sem permissão de Internet. |
 | PWA | botão **Instalar agora** | `manifest.json` + `sw.js`; o service worker guarda as páginas em cache. |
 
@@ -84,7 +84,14 @@ releases do GitHub, por isso os links são estáveis:
 1. Copia os ficheiros estáticos para `app-windows/build/site/` e empacota-os em `site.zip`.
 2. Gera `AssemblyInfo.cs` com nome, empresa e versão (aparecem nas Propriedades do ficheiro).
 3. Compila `app-windows/Carf.cs` com o `csc.exe` do .NET Framework, já incluído no Windows:
-   `dist/carf.exe` fica com ~150 KB, com ícone (`carf.ico`) e o site embutido. Por omissão abre numa janela nativa (WebBrowser/WinForms), sem navegador. O menu **Abrir em** permite escolher Microsoft Edge, Google Chrome, Mozilla Firefox ou o navegador predefinido do sistema — a janela nativa continua a ser a opção atual.
+   `dist/carf.exe` fica com ~1,2 MB, com ícone (`carf.ico`), o site embutido e as DLLs do
+   WebView2 também embutidas. Por omissão abre numa janela nativa com o motor Chromium
+   (WebView2), sem barra de navegador. O menu **Abrir em** permite escolher Microsoft Edge,
+   Google Chrome, Mozilla Firefox ou o navegador predefinido do sistema — a janela da app
+   continua a ser a opção atual.
+
+> Requer Windows 10/11 com o **WebView2 Runtime** (já incluído no Windows 11 e no Edge atuais).
+> As DLLs de integração viajam dentro do exe; o runtime do Chromium é o do Edge/Windows.
 
 Para testar sem abrir janela: `$env:CARF_SEM_JANELA=1` e depois abrir
 <http://127.0.0.1:3873/index.html>. O teste de fumo usado foi correr o `.exe` com um

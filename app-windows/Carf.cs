@@ -1,8 +1,8 @@
 /* CARF para Windows — aplicação nativa (.NET Framework), sem Node.
    O site completo vai embutido no executável como recurso (Carf.site.zip).
    Arranca um servidor HTTP mínimo em 127.0.0.1 e abre o site numa janela
-   nativa da própria app (WebBrowser/WinForms), sem navegador externo.
-   Sai quando a janela fecha.
+   nativa da própria app com o motor Chromium (WebView2, o mesmo do Edge).
+   As DLLs do WebView2 também vão embutidas no exe: ficheiro único, sem instalação.
 
    Compilar com app-windows/build.mjs (csc do .NET Framework, já incluído no Windows). */
 using System;
@@ -14,10 +14,10 @@ using System.IO.Compression;
 using System.Net;
 using System.Net.Sockets;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
-using Microsoft.Win32;
 
 namespace Carf
 {
@@ -28,6 +28,9 @@ namespace Carf
         private const int Tentativas = 30;
 
         private static ZipArchive _site;
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern bool SetDllDirectory(string pasta);
 
         private static readonly Dictionary<string, string> Tipos = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -51,7 +54,8 @@ namespace Carf
         {
             try
             {
-                DefinirEmulacaoIE11();
+                AppDomain.CurrentDomain.AssemblyResolve += CarregarAssemblagemEmbutida;
+                PrepararWebView2();
 
                 Stream pacote = Assembly.GetExecutingAssembly().GetManifestResourceStream(Recurso);
                 if (pacote == null)
@@ -67,7 +71,6 @@ namespace Carf
 
                 if (servidor == null)
                 {
-                    // Já há um CARF aberto: abre janela apontando para a instância existente.
                     int existente = PortaExistente(porta);
                     if (existente > 0) portaAtiva = existente;
                 }
@@ -82,7 +85,6 @@ namespace Carf
                 string url = "http://127.0.0.1:" + portaAtiva + "/";
                 if (VariavelAtiva("CARF_SEM_JANELA"))
                 {
-                    // Modo de teste: serve o site sem abrir janela até o processo ser terminado.
                     while (true) Thread.Sleep(1000);
                 }
 
@@ -94,6 +96,45 @@ namespace Carf
             {
                 Falhar(erro.Message);
             }
+        }
+
+        /* As DLLs geridas do WebView2 viajam dentro do exe e são carregadas da memória. */
+        private static Assembly CarregarAssemblagemEmbutida(object sender, ResolveEventArgs args)
+        {
+            string nome = new AssemblyName(args.Name).Name;
+            string recurso = nome == "Microsoft.Web.WebView2.Core" ? "Carf.WebView2.Core.dll"
+                : (nome == "Microsoft.Web.WebView2.WinForms" ? "Carf.WebView2.WinForms.dll" : null);
+            if (recurso == null) return null;
+
+            using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream(recurso))
+            {
+                if (s == null) return null;
+                using (MemoryStream m = new MemoryStream())
+                {
+                    s.CopyTo(m);
+                    return Assembly.Load(m.ToArray());
+                }
+            }
+        }
+
+        /* O WebView2Loader.dll nativo é extraído para %LOCALAPPDATA% (sem administrador). */
+        private static void PrepararWebView2()
+        {
+            string pasta = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                @"CARF\webview2");
+            Directory.CreateDirectory(pasta);
+
+            string recurso = IntPtr.Size == 8 ? "Carf.WebView2Loader.x64.dll" : "Carf.WebView2Loader.x86.dll";
+            string destino = Path.Combine(pasta, "WebView2Loader.dll");
+            using (Stream origem = Assembly.GetExecutingAssembly().GetManifestResourceStream(recurso))
+            {
+                if (origem == null) throw new FileNotFoundException("Falta o motor WebView2 no executável.");
+                using (FileStream saida = new FileStream(destino, FileMode.Create, FileAccess.Write))
+                {
+                    origem.CopyTo(saida);
+                }
+            }
+            SetDllDirectory(pasta);
         }
 
         private static int PortaEscolhida()
@@ -148,24 +189,6 @@ namespace Carf
             return 0;
         }
 
-        /* Força o WebBrowser (IE) a usar modo IE11 para o executável atual (HKCU, sem admin). */
-        private static void DefinirEmulacaoIE11()
-        {
-            try
-            {
-                string nomeExe = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
-                using (RegistryKey chave = Registry.CurrentUser.CreateSubKey(
-                    @"Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_BROWSER_EMULATION"))
-                {
-                    if (chave != null) chave.SetValue(nomeExe, 11000, RegistryValueKind.DWord);
-                }
-            }
-            catch (Exception)
-            {
-                // sem permissão ou indisponível: continua com o modo por omissão
-            }
-        }
-
         /* ---------- escolha do navegador (opcional) ---------- */
 
         private static string CaminhoNavegador(string nome)
@@ -198,7 +221,7 @@ namespace Carf
                     };
                     break;
                 default:
-                    return null; // navegador predefinido do sistema
+                    return null;
             }
 
             foreach (string candidato in candidatos)
@@ -208,11 +231,11 @@ namespace Carf
             return null;
         }
 
-        /* ---------- janela nativa (por omissão) ---------- */
+        /* ---------- janela nativa com motor Chromium ---------- */
 
         private sealed class JanelaCarf : Form
         {
-            private readonly WebBrowser _web;
+            private readonly Microsoft.Web.WebView2.WinForms.WebView2 _web;
             private readonly string _url;
 
             public JanelaCarf(string url)
@@ -231,7 +254,7 @@ namespace Carf
 
                 ToolStripMenuItem abrir = Item("Abrir em", null);
                 abrir.DropDown.BackColor = Color.FromArgb(18, 19, 21);
-                abrir.DropDownItems.Add(Item("Janela nativa (atual)", null, true));
+                abrir.DropDownItems.Add(Item("Janela da app (atual)", null, true));
                 abrir.DropDownItems.Add(new ToolStripSeparator());
                 abrir.DropDownItems.Add(Item("Microsoft Edge", () => AbrirEm("edge")));
                 abrir.DropDownItems.Add(Item("Google Chrome", () => AbrirEm("chrome")));
@@ -239,17 +262,32 @@ namespace Carf
                 abrir.DropDownItems.Add(Item("Navegador predefinido", () => AbrirEm("sistema")));
                 menu.Items.Add(abrir);
 
-                _web = new WebBrowser();
+                _web = new Microsoft.Web.WebView2.WinForms.WebView2();
                 _web.Dock = DockStyle.Fill;
-                _web.AllowWebBrowserDrop = false;
-                _web.IsWebBrowserContextMenuEnabled = false;
-                _web.ScriptErrorsSuppressed = true;
-                _web.WebBrowserShortcutsEnabled = true;
-                _web.Url = new Uri(url);
+                _web.DefaultBackgroundColor = Color.FromArgb(6, 7, 8);
+                _web.Margin = new Padding(0);
 
                 Controls.Add(menu);
                 Controls.Add(_web);
                 MainMenuStrip = menu;
+
+                Load += async (_, __) =>
+                {
+                    try
+                    {
+                        string perfil = Path.Combine(
+                            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"CARF\perfil");
+                        Microsoft.Web.WebView2.Core.CoreWebView2Environment opcoes =
+                            await Microsoft.Web.WebView2.Core.CoreWebView2Environment.CreateAsync(null, perfil, null);
+                        await _web.EnsureCoreWebView2Async(opcoes);
+                        _web.CoreWebView2.Navigate(_url);
+                    }
+                    catch (Exception erro)
+                    {
+                        MessageBox.Show(this, "Não consegui iniciar o motor da app.\n" + erro.Message,
+                            "CARF", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                };
             }
 
             private static ToolStripMenuItem Item(string texto, Action acao, bool marcado = false)
@@ -433,8 +471,7 @@ namespace Carf
         {
             try
             {
-                MessageBox.Show(mensagem, "CARF",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(mensagem, "CARF", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception)
             {
