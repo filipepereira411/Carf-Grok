@@ -71,7 +71,7 @@ using System.Runtime.InteropServices;
 
 /* 3. Compilar */
 mkdirSync(join(raiz, 'dist'), { recursive: true });
-const saida = join(raiz, 'dist', 'CARF.exe');
+const saida = join(raiz, 'dist', 'carf.exe');
 
 execFileSync(csc, [
   '/nologo',
@@ -92,4 +92,4 @@ execFileSync(csc, [
 ], { stdio: 'inherit' });
 
 const info = statSync(saida);
-console.log(`\nPronto: dist/CARF.exe (${(info.size / 1024).toFixed(0)} KB, versão ${versao})`);
+console.log(`\nPronto: dist/carf.exe (${(info.size / 1024).toFixed(0)} KB, versão ${versao})`);

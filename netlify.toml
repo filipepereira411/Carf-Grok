@@ -1,0 +1,5 @@
+[build]
+  publish = "."
+  command = ""
+
+# Site estático (HTML/CSS/JS). Sem build.
