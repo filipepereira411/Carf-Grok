@@ -84,7 +84,7 @@ releases do GitHub, por isso os links são estáveis:
 1. Copia os ficheiros estáticos para `app-windows/build/site/` e empacota-os em `site.zip`.
 2. Gera `AssemblyInfo.cs` com nome, empresa e versão (aparecem nas Propriedades do ficheiro).
 3. Compila `app-windows/Carf.cs` com o `csc.exe` do .NET Framework, já incluído no Windows:
-   `dist/carf.exe` fica com ~150 KB, com ícone (`carf.ico`) e o site embutido. A janela usa o WebBrowser (WinForms), sem abrir Chrome/Edge.
+   `dist/carf.exe` fica com ~150 KB, com ícone (`carf.ico`) e o site embutido. Por omissão abre numa janela nativa (WebBrowser/WinForms), sem navegador. O menu **Abrir em** permite escolher Microsoft Edge, Google Chrome, Mozilla Firefox ou o navegador predefinido do sistema — a janela nativa continua a ser a opção atual.
 
 Para testar sem abrir janela: `$env:CARF_SEM_JANELA=1` e depois abrir
 <http://127.0.0.1:3873/index.html>. O teste de fumo usado foi correr o `.exe` com um

@@ -166,20 +166,78 @@ namespace Carf
             }
         }
 
-        /* ---------- janela nativa ---------- */
+        /* ---------- escolha do navegador (opcional) ---------- */
+
+        private static string CaminhoNavegador(string nome)
+        {
+            string pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+            string pf86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+            string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
+            string[] candidatos;
+            switch (nome)
+            {
+                case "edge":
+                    candidatos = new[] {
+                        Path.Combine(pf86, @"Microsoft\Edge\Application\msedge.exe"),
+                        Path.Combine(pf, @"Microsoft\Edge\Application\msedge.exe"),
+                        Path.Combine(local, @"Microsoft\Edge\Application\msedge.exe")
+                    };
+                    break;
+                case "chrome":
+                    candidatos = new[] {
+                        Path.Combine(local, @"Google\Chrome\Application\chrome.exe"),
+                        Path.Combine(pf86, @"Google\Chrome\Application\chrome.exe"),
+                        Path.Combine(pf, @"Google\Chrome\Application\chrome.exe")
+                    };
+                    break;
+                case "firefox":
+                    candidatos = new[] {
+                        Path.Combine(pf, @"Mozilla Firefox\firefox.exe"),
+                        Path.Combine(pf86, @"Mozilla Firefox\firefox.exe")
+                    };
+                    break;
+                default:
+                    return null; // navegador predefinido do sistema
+            }
+
+            foreach (string candidato in candidatos)
+            {
+                if (File.Exists(candidato)) return candidato;
+            }
+            return null;
+        }
+
+        /* ---------- janela nativa (por omissão) ---------- */
 
         private sealed class JanelaCarf : Form
         {
             private readonly WebBrowser _web;
+            private readonly string _url;
 
             public JanelaCarf(string url)
             {
+                _url = url;
                 Text = "CARF";
                 Width = 1280;
                 Height = 880;
                 StartPosition = FormStartPosition.CenterScreen;
                 BackColor = Color.FromArgb(6, 7, 8);
                 Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+
+                MenuStrip menu = new MenuStrip();
+                menu.BackColor = Color.FromArgb(18, 19, 21);
+                menu.ForeColor = Color.FromArgb(244, 242, 238);
+
+                ToolStripMenuItem abrir = Item("Abrir em", null);
+                abrir.DropDown.BackColor = Color.FromArgb(18, 19, 21);
+                abrir.DropDownItems.Add(Item("Janela nativa (atual)", null, true));
+                abrir.DropDownItems.Add(new ToolStripSeparator());
+                abrir.DropDownItems.Add(Item("Microsoft Edge", () => AbrirEm("edge")));
+                abrir.DropDownItems.Add(Item("Google Chrome", () => AbrirEm("chrome")));
+                abrir.DropDownItems.Add(Item("Mozilla Firefox", () => AbrirEm("firefox")));
+                abrir.DropDownItems.Add(Item("Navegador predefinido", () => AbrirEm("sistema")));
+                menu.Items.Add(abrir);
 
                 _web = new WebBrowser();
                 _web.Dock = DockStyle.Fill;
@@ -189,7 +247,37 @@ namespace Carf
                 _web.WebBrowserShortcutsEnabled = true;
                 _web.Url = new Uri(url);
 
+                Controls.Add(menu);
                 Controls.Add(_web);
+                MainMenuStrip = menu;
+            }
+
+            private static ToolStripMenuItem Item(string texto, Action acao, bool marcado = false)
+            {
+                ToolStripMenuItem item = new ToolStripMenuItem(texto);
+                item.ForeColor = Color.FromArgb(244, 242, 238);
+                item.Checked = marcado;
+                if (acao != null) item.Click += (_, __) => acao();
+                return item;
+            }
+
+            private void AbrirEm(string nome)
+            {
+                try
+                {
+                    string executavel = CaminhoNavegador(nome);
+                    if (executavel == null)
+                    {
+                        Process.Start(new ProcessStartInfo(_url) { UseShellExecute = true });
+                        return;
+                    }
+                    Process.Start(new ProcessStartInfo(executavel) { Arguments = "\"" + _url + "\"" });
+                }
+                catch (Exception erro)
+                {
+                    MessageBox.Show(this, "Não consegui abrir o navegador.\n" + erro.Message,
+                        "CARF", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
         }
 
