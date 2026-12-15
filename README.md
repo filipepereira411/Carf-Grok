@@ -75,7 +75,7 @@ releases do GitHub, por isso os links são estáveis:
 
 | Aplicação | Link | Como funciona |
 | --- | --- | --- |
-| Windows `.exe` | `releases/latest/download/carf.exe` | Aplicação **nativa** em C#/.NET Framework (150 KB, sem Node e sem dependências). O site vai embutido num zip; serve-o em `http://127.0.0.1:3873` e abre-o numa janela do Edge/Chrome (`--app`). Sai quando essa janela fecha. |
+| Windows `.exe` | `releases/latest/download/carf.exe` | Aplicação **nativa** em C#/.NET Framework (~150 KB, sem Node e sem dependências). O site vai embutido num zip; serve-o em `http://127.0.0.1:3873` e abre-o numa janela nativa da própria app (sem navegador). Sai quando a janela fecha. |
 | Android `.apk` | `releases/latest/download/CARF.apk` | WebView nativa que serve o site a partir de `assets/site` em `https://carf.local/`. Funciona offline, sem permissão de Internet. |
 | PWA | botão **Instalar agora** | `manifest.json` + `sw.js`; o service worker guarda as páginas em cache. |
 
@@ -84,7 +84,7 @@ releases do GitHub, por isso os links são estáveis:
 1. Copia os ficheiros estáticos para `app-windows/build/site/` e empacota-os em `site.zip`.
 2. Gera `AssemblyInfo.cs` com nome, empresa e versão (aparecem nas Propriedades do ficheiro).
 3. Compila `app-windows/Carf.cs` com o `csc.exe` do .NET Framework, já incluído no Windows:
-   `dist/carf.exe` fica com ~150 KB, com ícone (`carf.ico`) e o site embutido.
+   `dist/carf.exe` fica com ~150 KB, com ícone (`carf.ico`) e o site embutido. A janela usa o WebBrowser (WinForms), sem abrir Chrome/Edge.
 
 Para testar sem abrir janela: `$env:CARF_SEM_JANELA=1` e depois abrir
 <http://127.0.0.1:3873/index.html>. O teste de fumo usado foi correr o `.exe` com um

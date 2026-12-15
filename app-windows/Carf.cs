@@ -1,12 +1,14 @@
 /* CARF para Windows — aplicação nativa (.NET Framework), sem Node.
    O site completo vai embutido no executável como recurso (Carf.site.zip).
    Arranca um servidor HTTP mínimo em 127.0.0.1 e abre o site numa janela
-   própria do Edge/Chrome (modo --app). Sai quando essa janela fecha.
+   nativa da própria app (WebBrowser/WinForms), sem navegador externo.
+   Sai quando a janela fecha.
 
    Compilar com app-windows/build.mjs (csc do .NET Framework, já incluído no Windows). */
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using System.IO.Compression;
 using System.Net;
@@ -14,6 +16,8 @@ using System.Net.Sockets;
 using System.Reflection;
 using System.Text;
 using System.Threading;
+using System.Windows.Forms;
+using Microsoft.Win32;
 
 namespace Carf
 {
@@ -47,6 +51,8 @@ namespace Carf
         {
             try
             {
+                DefinirEmulacaoIE11();
+
                 Stream pacote = Assembly.GetExecutingAssembly().GetManifestResourceStream(Recurso);
                 if (pacote == null)
                 {
@@ -57,35 +63,32 @@ namespace Carf
 
                 int porta = PortaEscolhida();
                 TcpListener servidor = Escutar(porta, Tentativas);
+                int portaAtiva = porta;
+
                 if (servidor == null)
                 {
-                    // Já há um CARF aberto: reaproveita essa janela.
+                    // Já há um CARF aberto: abre janela apontando para a instância existente.
                     int existente = PortaExistente(porta);
-                    if (existente > 0) AbrirNavegador("http://127.0.0.1:" + existente + "/", true);
-                    return;
+                    if (existente > 0) portaAtiva = existente;
+                }
+                else
+                {
+                    portaAtiva = ((IPEndPoint)servidor.LocalEndpoint).Port;
+                    Thread escuta = new Thread(() => Atender(servidor));
+                    escuta.IsBackground = true;
+                    escuta.Start();
                 }
 
-                Thread escuta = new Thread(() => Atender(servidor));
-                escuta.IsBackground = true;
-                escuta.Start();
-
-                string url = "http://127.0.0.1:" + porta + "/";
+                string url = "http://127.0.0.1:" + portaAtiva + "/";
                 if (VariavelAtiva("CARF_SEM_JANELA"))
                 {
                     // Modo de teste: serve o site sem abrir janela até o processo ser terminado.
                     while (true) Thread.Sleep(1000);
                 }
 
-                Process janela = AbrirNavegador(url, false);
-                if (janela != null)
-                {
-                    janela.WaitForExit();
-                }
-                else
-                {
-                    Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-                    while (true) Thread.Sleep(1000);
-                }
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                Application.Run(new JanelaCarf(url));
             }
             catch (Exception erro)
             {
@@ -143,6 +146,51 @@ namespace Carf
                 }
             }
             return 0;
+        }
+
+        /* Força o WebBrowser (IE) a usar modo IE11 para o executável atual (HKCU, sem admin). */
+        private static void DefinirEmulacaoIE11()
+        {
+            try
+            {
+                string nomeExe = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
+                using (RegistryKey chave = Registry.CurrentUser.CreateSubKey(
+                    @"Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_BROWSER_EMULATION"))
+                {
+                    if (chave != null) chave.SetValue(nomeExe, 11000, RegistryValueKind.DWord);
+                }
+            }
+            catch (Exception)
+            {
+                // sem permissão ou indisponível: continua com o modo por omissão
+            }
+        }
+
+        /* ---------- janela nativa ---------- */
+
+        private sealed class JanelaCarf : Form
+        {
+            private readonly WebBrowser _web;
+
+            public JanelaCarf(string url)
+            {
+                Text = "CARF";
+                Width = 1280;
+                Height = 880;
+                StartPosition = FormStartPosition.CenterScreen;
+                BackColor = Color.FromArgb(6, 7, 8);
+                Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+
+                _web = new WebBrowser();
+                _web.Dock = DockStyle.Fill;
+                _web.AllowWebBrowserDrop = false;
+                _web.IsWebBrowserContextMenuEnabled = false;
+                _web.ScriptErrorsSuppressed = true;
+                _web.WebBrowserShortcutsEnabled = true;
+                _web.Url = new Uri(url);
+
+                Controls.Add(_web);
+            }
         }
 
         /* ---------- HTTP mínimo (GET/HEAD, sem keep-alive) ---------- */
@@ -293,56 +341,12 @@ namespace Carf
             return Encoding.UTF8.GetBytes(html);
         }
 
-        /* ---------- janela do navegador ---------- */
-
-        private static Process AbrirNavegador(string url, bool apenasTentar)
-        {
-            string programa = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
-            string programaX86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
-
-            string[] candidatos =
-            {
-                Path.Combine(programaX86, @"Microsoft\Edge\Application\msedge.exe"),
-                Path.Combine(programa, @"Microsoft\Edge\Application\msedge.exe"),
-                Path.Combine(programaX86, @"Google\Chrome\Application\chrome.exe"),
-                Path.Combine(programa, @"Google\Chrome\Application\chrome.exe")
-            };
-
-            string navegador = null;
-            foreach (string candidato in candidatos)
-            {
-                if (File.Exists(candidato)) { navegador = candidato; break; }
-            }
-
-            if (navegador == null)
-            {
-                if (!apenasTentar) Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-                return null;
-            }
-
-            string perfil = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"CARF\janela");
-
-            ProcessStartInfo inicio = new ProcessStartInfo(navegador);
-            inicio.Arguments = "--app=" + url + " --window-size=1280,880 --no-first-run --no-default-browser-check --user-data-dir=\"" + perfil + "\"";
-            inicio.UseShellExecute = false;
-
-            Process processo = Process.Start(inicio);
-            if (apenasTentar && processo != null)
-            {
-                // não é preciso esperar: só queremos abrir a janela do CARF já em execução
-                processo.Dispose();
-                return null;
-            }
-            return processo;
-        }
-
         private static void Falhar(string mensagem)
         {
             try
             {
-                System.Windows.Forms.MessageBox.Show(mensagem, "CARF",
-                    System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Warning);
+                MessageBox.Show(mensagem, "CARF",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception)
             {
