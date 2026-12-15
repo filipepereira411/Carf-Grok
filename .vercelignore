@@ -6,7 +6,7 @@ package-lock.json
 node_modules/
 dados/
 uploads/
-desktop/
+app-windows/
 app-android/
 ferramentas/
 dist/

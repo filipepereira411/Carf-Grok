@@ -1,8 +1,8 @@
-/* Constrói o CARF.apk (Android) sem Gradle:
+/* ConstrÃ³i o CARF.apk (Android) sem Gradle:
    - copia o site para app-android/assets/site (a app funciona offline)
    - aapt2 compila recursos e monta o APK
    - javac + d8 compilam a MainActivity (WebView)
-   - assina com a chave de demonstração em .assinatura/ (criada na 1.ª vez)
+   - assina com a chave de demonstraÃ§Ã£o em .assinatura/ (criada na 1.Âª vez)
    Correr a partir da raiz:  node app-android/build.mjs  */
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -35,7 +35,7 @@ function versaoMaisRecente(pasta, padrao) {
 }
 
 if (!existsSync(sdk)) {
-  console.error('Android SDK não encontrado. Define ANDROID_HOME.');
+  console.error('Android SDK nÃ£o encontrado. Define ANDROID_HOME.');
   process.exit(1);
 }
 
@@ -78,7 +78,7 @@ function correr(ferramenta, argumentos, opcoes) {
 }
 
 console.log('SDK: ' + sdk);
-console.log('build-tools: ' + buildTools + ' · plataforma: ' + plataforma);
+console.log('build-tools: ' + buildTools + ' Â· plataforma: ' + plataforma);
 
 rmSync(build, { recursive: true, force: true });
 mkdirSync(join(build, 'gen'), { recursive: true });
@@ -103,8 +103,8 @@ execFileSync(ferramentas.aapt2, [  'link',
   '--java', join(build, 'gen'),
   '--min-sdk-version', '24',
   '--target-sdk-version', '36',
-  '--version-code', '1',
-  '--version-name', '1.0.0',
+  '--version-code', '2',
+  '--version-name', '1.0.1',
   '--auto-add-overlay'
 ], { cwd: aqui, stdio: 'inherit' });
 console.log('recursos ligados');
@@ -139,7 +139,7 @@ console.log('classes convertidas para dex');
 
 /* 4. Reempacotar: normaliza os nomes dos assets ("\" -> "/") e junta o classes.dex.
    O aapt2 no Windows grava os assets com separadores "\", que o AssetManager
-   do Android não encontra, por isso o zip é refeito aqui (ver reempacotar.mjs). */
+   do Android nÃ£o encontra, por isso o zip Ã© refeito aqui (ver reempacotar.mjs). */
 execFileSync(process.execPath, [
   join(aqui, 'reempacotar.mjs'),
   join(build, 'base.apk'),

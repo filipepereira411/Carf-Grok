@@ -75,18 +75,22 @@ releases do GitHub, por isso os links são estáveis:
 
 | Aplicação | Link | Como funciona |
 | --- | --- | --- |
-| Windows `.exe` | `releases/latest/download/CARF-Setup.exe` | Servidor Node embutido (pkg) que serve o site em `http://127.0.0.1:3873` e o abre numa janela própria do Edge/Chrome (`--app`). Não precisa de administrador. |
+| Windows `.exe` | `releases/latest/download/CARF.exe` | Aplicação **nativa** em C#/.NET Framework (150 KB, sem Node e sem dependências). O site vai embutido num zip; serve-o em `http://127.0.0.1:3873` e abre-o numa janela do Edge/Chrome (`--app`). Sai quando essa janela fecha. |
 | Android `.apk` | `releases/latest/download/CARF.apk` | WebView nativa que serve o site a partir de `assets/site` em `https://carf.local/`. Funciona offline, sem permissão de Internet. |
 | PWA | botão **Instalar agora** | `manifest.json` + `sw.js`; o service worker guarda as páginas em cache. |
 
-### Windows — `node desktop/build.mjs`
+### Windows — `node app-windows/build.mjs`
 
-1. Copia os ficheiros estáticos para `desktop/site/` (ver `ferramentas/estatico.mjs`).
-2. Empacota `desktop/main.js` com `@yao-pkg/pkg` (`node22-win-x64`).
-3. Produz `dist/CARF-Setup.exe` (~55 MB).
+1. Copia os ficheiros estáticos para `app-windows/build/site/` e empacota-os em `site.zip`.
+2. Gera `AssemblyInfo.cs` com nome, empresa e versão (aparecem nas Propriedades do ficheiro).
+3. Compila `app-windows/Carf.cs` com o `csc.exe` do .NET Framework, já incluído no Windows:
+   `dist/CARF.exe` fica com ~150 KB, com ícone (`carf.ico`) e o site embutido.
 
 Para testar sem abrir janela: `$env:CARF_SEM_JANELA=1` e depois abrir
-<http://127.0.0.1:3873/index.html>.
+<http://127.0.0.1:3873/index.html>. O teste de fumo usado foi correr o `.exe` com um
+`PATH` sem Node — funciona na mesma, porque não depende de runtime nenhum instalado.
+
+> O ícone é gerado por `node ferramentas/icone-ico.mjs` (só é preciso quando muda o desenho).
 
 ### Android — `node app-android/build.mjs`
 
@@ -102,7 +106,7 @@ Não usa Gradle. Usa o Android SDK (`build-tools` 36 + `platforms/android-36`) e
 
 Resultado: `dist/CARF.apk` (pacote `pt.carf.app`, minSdk 24).
 
-> A chave `.assinatura/` e as pastas `dist/`, `desktop/site/` e `app-android/{assets,build}/`
+> A chave `.assinatura/` e as pastas `dist/`, `app-windows/build/` e `app-android/{assets,build}/`
 > estão no `.gitignore`: são artefactos de build, não código. **Guarda `.assinatura/carf.keystore`**:
 > é com ela que as próximas versões do `.apk` ficam assinadas, e o Android só aceita atualizações
 > com a mesma chave.
@@ -110,11 +114,11 @@ Resultado: `dist/CARF.apk` (pacote `pt.carf.app`, minSdk 24).
 ### Publicar uma versão
 
 ```powershell
-git add -A; git commit -m "CARF 1.0.0"; git push
-gh release create v1.0.0 dist/CARF-Setup.exe dist/CARF.apk --title "CARF 1.0.0" --notes "Primeira versão."
+git add -A; git commit -m "CARF 1.0.1"; git push
+gh release create v1.0.1 dist/CARF.exe dist/CARF.apk --title "CARF 1.0.1" --notes "Versão 1.0.1."
 ```
 
-Os nomes `CARF-Setup.exe` e `CARF.apk` têm de ficar iguais em cada release, porque é por
+Os nomes `CARF.exe` e `CARF.apk` têm de ficar iguais em cada release, porque é por
 eles que os links `releases/latest/download/...` resolvem.
 
 ## Servidor local (`server.js`)
@@ -202,7 +206,7 @@ node "$env:APPDATA\npm\node_modules\vercel\dist\vc.js" --prod --yes   # a partir
 O projeto Vercel é estático (`cleanUrls` ativo via `vercel.json`); não é preciso framework
 nem comando de build. O `.vercelignore` mantém fora do deploy o servidor Express e as
 ferramentas de build (`server.js`, `package*.json`, `node_modules/`, `dados/`, `uploads/`,
-`desktop/`, `app-android/`, `ferramentas/`, `dist/`, `.assinatura/`).
+`app-windows/`, `app-android/`, `ferramentas/`, `dist/`, `.assinatura/`).
 Em produção `/api/estado` devolve 404 e o site usa automaticamente o modo local.
 
 > Neste PC a política de execução bloqueia os atalhos `.ps1` do npm/vercel; por isso o CLI é

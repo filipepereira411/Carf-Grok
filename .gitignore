@@ -12,8 +12,7 @@ uploads/
 
 # Ferramentas de build / artefactos
 dist/
-desktop/site/
-desktop/site-embutido.cjs
+app-windows/build/
 app-android/assets/
 app-android/build/
 .assinatura/
